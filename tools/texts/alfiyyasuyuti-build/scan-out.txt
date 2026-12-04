@@ -1,0 +1,14 @@
+METER 643b v-v--vvv--- | فَذَاكَ لِلطَّبْعِ وَذَا الِاسْتِقْرَا
+hemistichs off-meter 1
+BARE 25 عَمْرٍو
+BARE 36 عَمْرٍو
+BARE 115 عَمْرٌو
+BARE 692 عَمْرٌو
+BARE 756 عَمْرٍو
+BARE 830 عَمْرٌو
+BARE 853 عَمْرٍو
+BARE 878 عَمْرٍو
+BARE 927 عَمْرٍو
+BARE 927 عَمْرٍو
+BARE 955 بِالُاولَى
+bare words 11
