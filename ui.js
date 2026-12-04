@@ -171,6 +171,7 @@ const BOOKS=[
   {key:'tuhfatullab',c:'الفقه',lsk:'mutoon_tuhfatullab_v1',url:'tuhfatullab.html',t:'تحفة الطلاب',d:'الفقه الحنفي · ١٩٥٢ بيتًا'},
   {key:'khazrajiyya',c:'النحو',lsk:'mutoon_khazrajiyya_v1',url:'khazrajiyya.html',t:'الخزرجية',d:'العروض والقوافي · ٩٦ بيتًا'},
   {key:'alfiyyasuyuti',c:'مصطلح الحديث',lsk:'mutoon_alfiyyasuyuti_v1',url:'alfiyyasuyuti.html',t:'ألفية السيوطي',d:'مصطلح الحديث · ٩٩٥ بيتًا'},
+  {key:'kawkab',c:'أصول الفقه',lsk:'mutoon_kawkab_v1',url:'kawkab.html',t:'الكوكب الساطع',d:'أصول الفقه · ١٤٨٠ بيتًا'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
 const MADHAHIB=[['حنفي',['qudouri','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
