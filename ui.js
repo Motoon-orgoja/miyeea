@@ -172,6 +172,8 @@ const BOOKS=[
   {key:'khazrajiyya',c:'النحو',lsk:'mutoon_khazrajiyya_v1',url:'khazrajiyya.html',t:'الخزرجية',d:'العروض والقوافي · ٩٦ بيتًا'},
   {key:'alfiyyasuyuti',c:'مصطلح الحديث',lsk:'mutoon_alfiyyasuyuti_v1',url:'alfiyyasuyuti.html',t:'ألفية السيوطي',d:'مصطلح الحديث · ٩٩٥ بيتًا'},
   {key:'kawkab',c:'أصول الفقه',lsk:'mutoon_kawkab_v1',url:'kawkab.html',t:'الكوكب الساطع',d:'أصول الفقه · ١٤٨٠ بيتًا'},
+  {key:'sanusiyya',c:'العقيدة',lsk:'mutoon_sanusiyya_v1',url:'sanusiyya.html',t:'أم البراهين',d:'العقيدة الصغرى: ما يجب لله تعالى وما يستحيل وما يجوز، وبراهينها، والرسل، ومعنى كلمتي الشهادة · ٧ أقسام'},
+  {key:'mutammima',c:'النحو',lsk:'mutoon_mutammima_v1',url:'mutammima.html',t:'متممة الآجرومية',d:'متمّمة لمسائل الآجرومية · ٢٩ بابًا'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
 const MADHAHIB=[['حنفي',['qudouri','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
