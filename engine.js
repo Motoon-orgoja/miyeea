@@ -373,6 +373,10 @@ function renderWardCtl(){
   const more=document.createElement('div');more.className='wr wr-more';box.append(more);
   const mb=(txt,fn,cls)=>mk(cls==='primary'?lead:more,txt,fn,cls==='primary'?'':cls);
   if(S.reps>0&&!S.done)mk(more,'تراجع −١',()=>{S.reps--;render();save()});
+  // five-step practice on the ward, beginning with its new verses; and a verse as a picture
+  const item=i=>({a:V[i-1][0],b:V[i-1][1],n:i,label:'البيت '+ar(i)}), range=(a,z)=>Array.from({length:z-a+1},(_,k)=>item(a+k));
+  mb('🪜 درّبني خطوة خطوة',()=>UI.practice().then(p=>p.train({id:B.key+':'+CUR,title:'تدريب على الورد',lines:range(from(),S.end),at:S.end-from()})).catch(console.warn),'primary');
+  mb('📤 صورة للمشاركة',()=>UI.practice().then(p=>p.share({items:range(1,N),at:from()-1,by:P.title+(P.nazim&&!P.title.includes(P.nazim)?' · '+P.nazim:'')})).catch(console.warn));
   // listen-and-repeat over today's ward when the text has one recording per verse
   const m=UI.mediaFor(B.key); if(m&&m.verse){const it=[];for(let i=from();i<=S.end;i++){const u=m.verse(i);if(u)it.push({url:u,label:'البيت '+ar(i)})}
     if(it.length)mb('🎧 استمع للورد',()=>UI.playQueue(it,'ورد اليوم '+ar(from())+'–'+ar(S.end)),'primary')}

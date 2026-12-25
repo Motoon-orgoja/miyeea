@@ -303,7 +303,7 @@ function renderToday(){
       box.append(show,hint,g);
     }
   }
-  box.append(wardActions(kind,bd&&bd.id));
+  box.append(wardActions(kind,bd&&bd.id,u?[u.id]:ids));
   updateVoicebar();
 }
 /* ---------- undo: each step that changes progress is snapshotted first, and can be taken back ---------- */
@@ -316,7 +316,7 @@ const goToday=()=>document.querySelector('.tabs button[data-v="today"]').click()
 // report a mistake in a unit (no undo step and no redraw: it only opens the report sheet)
 function repBtn(u){const b=document.createElement('button');b.className='btn';b.textContent='⚑ بلّغ';b.addEventListener('click',()=>window.UI.report({book:BOOK.key,title:BOOK.title+' · '+CHI[CUR].title,id:u.id,label:u.label,text:u.segs.map(x=>x[1]).join(' ')}));return b}
 function actBtn(txt,fn){const b=document.createElement('button');b.className='btn';b.textContent=txt;b.addEventListener('click',()=>{snap(txt.replace(/^\S+\s/,''));if(VS.on)vStop(true);mode._seen='';fn();renderAll()});return b}
-function wardActions(kind,ch){
+function wardActions(kind,ch,ids){
   const box=document.createElement('div'); box.className='ward';
   // the rarer actions fold behind «✎ عدّل الورد»; listening and «اختبرني» stay in sight
   const fold=document.createElement('details'); fold.className='wfold'; const sm=document.createElement('summary'); sm.textContent='✎ عدّل الورد'; fold.append(sm);
@@ -330,6 +330,10 @@ function wardActions(kind,ch){
   // the recording of the current chapter, when there is one
   const md=window.UI.mediaFor(BOOK.key), cu=md&&(md.chap&&md.chap[CUR]||md.chapN&&md.chapN(CH.findIndex(c=>c.id===CUR)+1));
   if(cu){const lb=document.createElement('button');lb.className='btn';lb.textContent=md.chapN?'🎧 استمع للحديث':'🎧 استمع للباب';lb.addEventListener('click',()=>window.UI.play(cu,CHI[CUR].title+' · '+md.chapBy));lead.append(lb)}
+  // five-step practice on the passage shown, and the passage as a picture
+  const tu=(ids||[]).map(id=>UI_[id]).filter(Boolean), memText=u=>u.segs.filter(([k])=>memSeg(k)).map(x=>x[1]).join(' ');
+  if(kind==='new'&&tu.length){const t=document.createElement('button');t.className='btn';t.textContent='🪜 درّبني خطوة خطوة';t.addEventListener('click',()=>window.UI.practice().then(p=>p.train({id:BOOK.key+':'+tu[0].id,title:'تدريب على الورد',lines:p.phrases(memText(tu[0]))})).catch(console.warn));lead.append(t)}
+  if(tu.length){const t=document.createElement('button');t.className='btn';t.textContent='📤 صورة للمشاركة';t.addEventListener('click',()=>window.UI.practice().then(p=>p.share({items:tu.map(u=>({a:memText(u),b:'',label:u.label})),by:BOOK.title})).catch(console.warn));row.append(t)}
   // «اختبرني»: the opening words of a memorised passage, and the reader goes on
   const learnedAll=Object.keys(S.cards).filter(id=>UI_[id]);
   if(learnedAll.length){const qb=document.createElement('button');qb.className='btn gold';qb.textContent='🎯 اختبرني';qb.addEventListener('click',()=>{

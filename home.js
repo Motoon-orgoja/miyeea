@@ -68,6 +68,12 @@ if(held.length){const box=el('details','held');box.append(el('summary','','مت�
     const m=el('button','ui-switch','⋯');m.type='button';m.style.minWidth='44px';m.title='غيّر وضع المتن';m.onclick=()=>UI.openStatus(r.b.key,()=>location.reload());row.append(a,t,m);box.append(row)});
   list.after(box)}
 
+/* today's challenge: one row, for someone who has memorised something */
+if(started.some(r=>r.done>0)){
+  const pl=get('mutoon_play_v1')||{}, dn=pl.day===T, a=$('jCard'), t=el('span','tt'); a.hidden=false;
+  t.append(el('b','','تحدّي اليوم'),el('small','',dn?'خلصته · '+ar(pl.score)+' من ٧':'٧ أسئلة من محفوظك'));a.append(UI.icon(dn?'check':'spark'),t,UI.icon('go'));
+}
+
 /* statistics: three numbers; the rest (per-book progress, twelve weeks) folded */
 const days=new Set(); started.forEach(r=>r.days.forEach(d=>days.add(d)));
 let streak=0, d=days.has(T)?T:addDays(T,-1); while(days.has(d)){streak++;d=addDays(d,-1)}

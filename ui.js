@@ -201,6 +201,7 @@ const ICONS={
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
   eye:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
   clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>', pen:'<path d="M4 20l1-4.500L15.500 5l3.500 3.500L8.500 19zM13 7.500l3.500 3.500"/>',
+  share:'<path d="M12 15V4M8 7.500L12 3.500l4 4M5 12v7.500h14V12"/>', road:'<circle cx="6" cy="18.500" r="2.500"/><path d="M8.500 18.500H16a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6"/><path d="M15 2l4.500 2.500L15 7z"/>', steps:'<path d="M3.500 20h4.500v-5h4.500v-5H17V5h3.500"/>',
   spark:'<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>', check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>', more:'<path d="M6 12h.01M12 12h.01M18 12h.01"/>'};
 const icon=n=>{const i=el('span','ic');i.setAttribute('aria-hidden','true');i.innerHTML='<svg viewBox="0 0 24 24">'+(ICONS[n]||'')+'</svg>';return i};
 /* a small book cover: one colour per family of fields, so a text is recognised before its name is read */
@@ -208,7 +209,7 @@ const HUE={'القراءات والتجويد':'q','علوم القرآن':'q','
 function cover(key){const b=BOOKS.find(x=>x.key===key),c=el('span','cv cv-'+(key==='tafsir'?'q':b?HUE[b.c]||'r':'r'));c.setAttribute('aria-hidden','true');
   c.innerHTML='<svg viewBox="0 0 40 52"><rect class="fr" x="7.500" y="4.500" width="28" height="43" rx="1.500"/><path class="st" d="M21.500 17l2.600 3.700 4.500-.8-.8 4.500 3.700 2.600-3.700 2.600.8 4.500-4.500-.8-2.600 3.700-2.600-3.700-4.500.8.800-4.500-3.700-2.600 3.700-2.600-.8-4.500 4.500.8z"/></svg>';return c}
 /* leading emoji on buttons and labels are drawn as line icons (after translation, so the dictionary still matches) */
-const EMO={'🎯':'target','🔀':'shuffle','📝':'plan','📚':'books','🎧':'listen','🔁':'repeat','✨':'spark','🔔':'bell','👥':'circle','➕':'plus','🎤':'mic','👁':'eye','⏱':'clock','📖':'quran','🖍':'pen'};
+const EMO={'🎯':'target','🔀':'shuffle','📝':'plan','📚':'books','🎧':'listen','🔁':'repeat','✨':'spark','🔔':'bell','👥':'circle','➕':'plus','🎤':'mic','👁':'eye','⏱':'clock','📖':'quran','🖍':'pen','📤':'share','🪜':'steps'};
 const EMORE=new RegExp('^\\s*('+Object.keys(EMO).join('|')+')[\\uFE0E\\uFE0F]?\\s*');
 const ICSEL='.btn,.ann-btn,.ui-lbl,.tbtn,.modes button,.eyebrow,.pushbar b,.ui-peek';
 function iconize(r){(r.matches&&r.matches(ICSEL)?[r]:[]).concat(r.querySelectorAll?[...r.querySelectorAll(ICSEL)]:[]).forEach(b=>{
@@ -527,7 +528,7 @@ let CUR='';
 /* Every page: search and settings at the top. The four main pages (hubs) also get a bar at the bottom on a phone; a text
    page keeps its bottom edge free for its own tools and gets a way back instead. On a wide screen one side column
    carries all of it, with the texts being memorised. */
-const HUBS=[['home','home.html','وردي','today'],['library','library.html','المتون','books'],['tafsir','tafsir.html','التفسير','quran'],['circles','circles.html','حلقاتي','circle']];
+const HUBS=[['home','home.html','وردي','today'],['library','library.html','المتون','books'],['journey','journey.html','رحلتي','road'],['tafsir','tafsir.html','التفسير','quran'],['circles','circles.html','حلقاتي','circle']];
 function mountBar(){
   const nav=document.querySelector('nav.books'); if(!nav)return;
   const c=nav.querySelector('[aria-current="page"]')||[...nav.querySelectorAll('a')].find(a=>a.dataset.book&&document.body.dataset.book===a.dataset.book);
@@ -950,5 +951,9 @@ if(window.visualViewport&&/iPad|iPhone|iPod/.test(navigator.userAgent)){
   fix(); window.vvFix=fix;
 }
 
-window.UI={icon,cover,MADHAHIB,bookRow,showIntro,status,setStatus,openStatus,readText,similar,quiz,play,playQueue,openListen,mediaFor:k=>mediaFor(k||CUR),toast,fade,fadeBar,fadeLevel:()=>P.fade,reveal,isPaused,setPaused,started,sheet,closeSheet,prefs:()=>P,setPref:(k,v)=>{P[k]=v;save()},openSettings,openBooks,openSearch,report,certificate,recSave,recPatch,recShare,openRecordings,BOOKS,FIELDS};
+/* practice (play.js) is fetched the first time it is asked for */
+let playJs=null;
+function practice(){return window.PLAY?Promise.resolve(window.PLAY):playJs=playJs||new Promise((ok,no)=>{const s=document.createElement('script');s.src='play.js';s.onload=()=>ok(window.PLAY);s.onerror=()=>{playJs=null;s.remove();toast('ما قدرت أحمّل التدريب، تأكد من النت');no(new Error('play.js'))};document.head.append(s)})}
+
+window.UI={practice,icon,cover,MADHAHIB,bookRow,showIntro,status,setStatus,openStatus,readText,similar,quiz,play,playQueue,openListen,mediaFor:k=>mediaFor(k||CUR),toast,fade,fadeBar,fadeLevel:()=>P.fade,reveal,isPaused,setPaused,started,sheet,closeSheet,prefs:()=>P,setPref:(k,v)=>{P[k]=v;save()},openSettings,openBooks,openSearch,report,certificate,recSave,recPatch,recShare,openRecordings,BOOKS,FIELDS};
 })();
