@@ -23,6 +23,7 @@ for(const f of fs.readdirSync(R('data')).filter(f=>f.endsWith('.js')&&f!=='media
 // the home page's index must match the data files
 try{if(require('./build-index.js').build()!==fs.readFileSync(R('data/index.js'),'utf8').replace(/\r\n/g,'\n'))bad('data/index.js is stale: run node tools/build-index.js')}catch(e){bad('data/index.js: '+e.message)}
 const sw=fs.readFileSync(R('sw.js'),'utf8'), FILES=eval(sw.match(/const FILES = (\[[\s\S]*?\]);/)[1]);
+FILES.filter((f,i)=>FILES.indexOf(f)!==i).forEach(f=>bad('sw.js names a file twice (the offline copy would fail to install): '+f));
 FILES.filter(f=>f!=='./'&&!fs.existsSync(R(f))).forEach(f=>bad('sw.js caches a missing file: '+f));
 // a file that exists here but was never committed is missing on the site (and breaks the offline cache for everyone)
 try{const tracked=new Set(execSync('git ls-files',{cwd:root,maxBuffer:1<<26}).toString().split('\n').map(s=>s.trim()));

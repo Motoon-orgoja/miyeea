@@ -179,6 +179,7 @@ const BOOKS=[
   {key:'hisn',c:'الرقائق والأذكار',lsk:'mutoon_hisn_v1',url:'hisn.html',t:'حصن المسلم',d:'أذكار اليوم والليلة · ١٣٢ بابًا'},
   {key:'tiwal',c:'الحديث',lsk:'mutoon_tiwal_v1',url:'tiwal.html',t:'الأحاديث الطوال',d:'قصص السيرة والأنبياء من الصحيحين · ٢٥ حديثًا طويلًا'},
   {key:'duaa',c:'الرقائق والأذكار',lsk:'mutoon_duaa_v1',url:'duaa.html',t:'جوامع الدعاء',d:'٣٨ دعاء من القرآن و٣٠ من السنة'},
+  {key:'adabmufrad',c:'الحديث',lsk:'mutoon_adabmufrad_v1',url:'adabmufrad.html',t:'الأدب المفرد',d:'أحاديث وآثار في الأخلاق والآداب · ١٣٢٢ رقمًا'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
 const MADHAHIB=[['حنفي',['qudouri','tuhfatullab','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
@@ -376,7 +377,7 @@ function openSettings(){
   bk.append(eb,out,fileRow,inp,ib);
   b.append(field('نقل التقدم والنسخة الاحتياطية',bk,'كود واحد فيه تقدمك بكل المتون. على الجهاز الثاني الصقه هون: بيدمج التقدمين، وبياخذ الأحدث بكل متن، فما بيضيع شي.'));
   b.append(field('بلاغات الأخطاء',reportsBox(),'إذا شفت خطأ بحركة أو كلمة أو شرح، اضغط «⚑ بلّغ» تحته بتبويب «الباب». البلاغات بتنحفظ هون لحد ما تبعثها.'));
-  b.append(el('p','ui-hint',window.SYNC&&SYNC.linked()?'تقدمك محفوظ على هالجهاز وبيتزامن مع أجهزتك المربوطة. الموقع بيشتغل بدون نت بعد أول فتحة.':'تقدمك محفوظ على هالجهاز بس. الموقع بيشتغل بدون نت بعد أول فتحة.'));
+  b.append(el('p','ui-hint',window.SYNC&&SYNC.linked()?'تقدمك محفوظ على هالجهاز وبيتزامن مع أجهزتك المربوطة. وكل متن فتحته مرة بيشتغل بدون نت.':'تقدمك محفوظ على هالجهاز بس. وكل متن فتحته مرة بيشتغل بدون نت.'));
 }
 /* ---------- linked devices (sync.js) ---------- */
 function syncBox(){
@@ -971,3 +972,6 @@ document.addEventListener('DOMContentLoaded',foldGuide);
 
 window.UI={practice,icon,cover,MADHAHIB,bookRow,showIntro,status,setStatus,openStatus,readText,similar,quiz,play,playQueue,openListen,mediaFor:k=>mediaFor(k||CUR),toast,fade,fadeBar,fadeLevel:()=>P.fade,reveal,isPaused,setPaused,started,sheet,closeSheet,prefs:()=>P,setPref:(k,v)=>{P[k]=v;save()},openSettings,openBooks,openSearch,report,certificate,recSave,recPatch,recShare,openRecordings,BOOKS,FIELDS};
 })();
+
+/* the very first visit loads before the offline worker is in charge: tell it which files this page used, so it opens without a connection next time */
+if('serviceWorker' in navigator&&!navigator.serviceWorker.controller)addEventListener('load',()=>navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({keep:[location.href.split(/[?#]/)[0],...performance.getEntriesByType('resource').map(x=>x.name)]})).catch(()=>{}));

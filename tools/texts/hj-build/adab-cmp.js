@@ -1,0 +1,6 @@
+const {out,SH,MAP}=require('./adab-build.js');const {bare}=require('./lib.js');const N=x=>bare(x).map(w=>w.replace(/ا/g,'').replace(/(.)ي$/,'$1ي')).filter(Boolean);const B=x=>bare(x).filter(w=>w.replace(/ا/g,''));
+let low=[],n=0,same=0;for(const h of out){let s='';for(let i=h.n;i<=(h.to||h.n);i++)s+=' '+(SH[MAP[i]]||'');const a0=B(h.rawi+' '+h.matn),b0=B(s),a=a0.map(w=>w.replace(/ا/g,'')),b=b0.map(w=>w.replace(/ا/g,''));
+ const L=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ if(L[0][0]<a.length*.7){low.push(h.n);continue}let i=0,j=0,d=[],cur=null,st=0;while(i<a.length||j<b.length){if(i<a.length&&j<b.length&&a[i]===b[j]){if(cur){d.push(cur);cur=null}st=1;i++;j++}else{const ad=j>=b.length||(i<a.length&&L[i+1][j]>=L[i][j+1]);if(!st&&!ad){j++;continue}cur=cur||{i,at:a0.slice(Math.max(0,i-2),i).join(' '),x:[],y:[]};if(ad)cur.x.push(a0[i++]);else cur.y.push(b0[j++])}}if(cur)d.push(cur);d=d.filter(q=>q.i>=B(h.rawi).length);
+ if(d.length){n++;console.log(h.n+' '+d.map(q=>`${q.at} [${q.x.join(' ')}|${q.y.join(' ')}]`).join(' ; '))}else same++}
+console.log('SAME',same,'DIFF',n,'LOW',low.join(' '));

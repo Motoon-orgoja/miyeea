@@ -403,9 +403,9 @@
   "fus": "رمز واحد يحوي تقدمك في كل المتون، تنقله إلى جهاز آخر أو تحفظه احتياطًا.",
   "en": "One code holding your progress in all texts — move it to another device or keep it as a backup."
  },
- "تقدمك محفوظ على هالجهاز بس. الموقع بيشتغل بدون نت بعد أول فتحة.": {
+ "تقدمك محفوظ على هالجهاز بس. وكل متن فتحته مرة بيشتغل بدون نت.": {
   "fus": "تقدمك محفوظ على هذا الجهاز فقط. يعمل الموقع دون إنترنت بعد أول فتح.",
-  "en": "Your progress is saved on this device only. The site works offline after the first visit."
+  "en": "Your progress is saved on this device only. Every text you have opened once works offline."
  },
  "المتون": {
   "fus": "المتون",

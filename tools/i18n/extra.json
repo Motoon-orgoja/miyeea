@@ -6,7 +6,7 @@
 "ما في شي أحدث من اللي عندك":{"fus":"لا يوجد ما هو أحدث مما لديك","en":"Nothing newer than what you have"},
 "نقل التقدم والنسخة الاحتياطية":{"fus":"نقل التقدم والنسخة الاحتياطية","en":"Transfer & backup"},
 "كود واحد فيه تقدمك بكل المتون. على الجهاز الثاني الصقه هون: بيدمج التقدمين، وبياخذ الأحدث بكل متن، فما بيضيع شي.":{"fus":"رمز واحد فيه تقدمك في كل المتون. الصقه هنا على الجهاز الآخر: يُدمج التقدمان ويؤخذ الأحدث في كل متن، فلا يضيع شيء.","en":"One code with your progress in every text. Paste it here on the other device: the two are merged, keeping the newer progress of each text, so nothing is lost."},
-"تقدمك محفوظ على هالجهاز وبيتزامن مع أجهزتك المربوطة. الموقع بيشتغل بدون نت بعد أول فتحة.":{"fus":"تقدمك محفوظ على هذا الجهاز ويتزامن مع أجهزتك المرتبطة. يعمل الموقع دون اتصال بعد أول فتح.","en":"Your progress is saved on this device and syncs with your linked devices. The site works offline after the first visit."},
+"تقدمك محفوظ على هالجهاز وبيتزامن مع أجهزتك المربوطة. وكل متن فتحته مرة بيشتغل بدون نت.":{"fus":"تقدمك محفوظ على هذا الجهاز ويتزامن مع أجهزتك المرتبطة. وكل متن فتحته مرة يعمل دون اتصال.","en":"Your progress is saved on this device and syncs with your linked devices. Every text you have opened once works offline."},
 "آخر مزامنة:":{"fus":"آخر مزامنة:","en":"Last sync:"},
 "لسا ما تزامن":{"fus":"لم تتم المزامنة بعد","en":"Not synced yet"},
 "🔄 زامن هلأ":{"fus":"🔄 زامن الآن","en":"🔄 Sync now"},
@@ -1318,5 +1318,8 @@
 "٣٩٨ حديثًا في ٥٧ بابًا":{"fus":"٣٩٨ حديثًا في ٥٧ بابًا","en":"398 hadiths in 57 chapters"},
 "١٣٢ بابًا":{"fus":"١٣٢ بابًا","en":"132 chapters"},
 "تفاصيل أكثر":{"fus":"تفاصيل أكثر","en":"More details"},
-"عن النص:":{"fus":"عن النص:","en":"About the text:"}
+"عن النص:":{"fus":"عن النص:","en":"About the text:"},
+"الأدب المفرد":{"fus":"الأدب المفرد","en":"Al-Adab Al-Mufrad"},
+"أحاديث وآثار في الأخلاق والآداب · ١٣٢٢ رقمًا":{"fus":"أحاديث وآثار في الأخلاق والآداب · ١٣٢٢ رقمًا","en":"Hadiths and reports on character and manners · 1322 numbers"},
+"حفظ الأدب المفرد":{"fus":"حفظ الأدب المفرد","en":"Memorise Al-Adab Al-Mufrad"}
 }
