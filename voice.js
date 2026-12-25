@@ -103,8 +103,8 @@ function align(rawTokens,exp,hints,start,map){
       if(i&&j){const t=tok[i-1],s=simW(t,wj), num=isNum(tok[i-1])&&exp[wj].num;
         const c=num?2:s>=OK?2*s:near(t,F[wj])?.15:SUB, x=H[i-1][j-1]+c; if(x>v){v=x;op=1}}
       // two or three words run together
-      if(i&&j>1){const e=F2[wj],s=far(tok[i-1],e)?0:sim(tok[i-1],e); if(s>=(e.length>=6?.55:OK)){const x=H[i-1][j-2]+2.6*s;if(x>v){v=x;op=2}}}
-      if(i&&j>2){const e=F3[wj],s=far(tok[i-1],e)?0:sim(tok[i-1],e); if(s>=.7){const x=H[i-1][j-3]+3.2*s;if(x>v){v=x;op=3}}}
+      if(i&&j>1){const e=F2[wj],s=far(tok[i-1],e)?0:sim(tok[i-1],e); if(s>=(e.length>=6?.55:OK)&&s>Math.max(simW(tok[i-1],wj),simW(tok[i-1],wj-1))-0.25){const x=H[i-1][j-2]+2.6*s;if(x>v){v=x;op=2}}}
+      if(i&&j>2){const e=F3[wj],s=far(tok[i-1],e)?0:sim(tok[i-1],e); if(s>=.7&&s>Math.max(simW(tok[i-1],wj),simW(tok[i-1],wj-1),simW(tok[i-1],wj-2))-0.25){const x=H[i-1][j-3]+3.2*s;if(x>v){v=x;op=3}}}
       // a digit stands for a run of number words
       if(i&&j&&isNum(tok[i-1])&&exp[wj].num&&h[j-1]>NEG&&(b[j-1]===1||b[j-1]===7)&&s0+j-2>=0&&exp[wj-1]&&exp[wj-1].num){const x=h[j-1]+.1;if(x>v){v=x;op=7}}
       if(i&&j>1&&isNum(tok[i-1])){const L=numRun(tok[i-1],F,wj,s0); if(L){const x=H[i-1][j-L]+1.9*L;if(x>v){v=x;op=8+L}}}
