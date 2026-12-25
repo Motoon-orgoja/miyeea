@@ -42,7 +42,7 @@ const OK=.6, BREAK='¦';
 const NUMW={1:'واحد واحده احد احدي حادي حاديه',2:'اثنان اثنين اثنتان اثنتين اثنا اثني اثنتا اثنتي ثاني ثانيه',3:'ثلاثه ثلاث ثالث ثالثه',4:'اربعه اربع رابع رابعه',5:'خمسه خمس خامس خامسه',6:'سته ست سادس سادسه',7:'سبعه سبع سابع سابعه',8:'ثمانيه ثماني ثمان ثامن ثامنه',9:'تسعه تسع تاسع تاسعه',10:'عشره عشر عاشر عاشره',
   20:'عشرون عشرين',30:'ثلاثون ثلاثين',40:'اربعون اربعين',50:'خمسون خمسين',60:'ستون ستين',70:'سبعون سبعين',80:'ثمانون ثمانين',90:'تسعون تسعين',100:'مائه مئه ميه',200:'مائتان مائتين مئتان مئتين',1000:'الف'};
 const NUMV=new Map(); for(const k in NUMW)for(const w of NUMW[k].split(' '))NUMV.set(core(fold(w)),+k);
-const isNum=t=>/^\d+$/.test(t);
+const isNum=t=>/^\d+$/.test(t), val=x=>isNum(x)?+x:NUMV.has(core(x))?NUMV.get(core(x)):x;
 // «25» is said as two words, «125» as three: how many words before place w (that one included) make the number, or 0
 function numRun(t,F,w,from){const T=+t; if(T<11)return 0; let tail=0, hund=0;
   for(let k=0;k<4&&w-k>=from;k++){const v=NUMV.get(core(F[w-k])); if(v===undefined)return 0;
@@ -60,7 +60,7 @@ function numRun(t,F,w,from){const T=+t; if(T<11)return 0; let tail=0, hund=0;
 let memo=new Map(), memoN=0;
 function sim(t,e){let r=memo.get(t); if(!r)memo.set(t,r=new Map()); let v=r.get(e); if(v===undefined){
   if(++memoN>400000){memo=new Map([[t,r=new Map()]]);memoN=0}
-  v=isNum(t)?(NUMV.get(core(e))===+t?1:0):score(t,e); r.set(e,v)} return v}
+  v=isNum(t)||isNum(e)?(val(t)===val(e)?1:0):score(t,e); r.set(e,v)} return v}
 const near=(t,e)=>{const s=sim(t,e); if(s>=OK)return true; const a=core(t),b=core(e),L=Math.max(a.length,b.length);return a.length>=2&&b.length>=2&&Math.abs(a.length-b.length)<=L/2&&lev(a,b)<=Math.max(1,Math.floor(L/2))};
 let LAST={};
 const FM=new Map(), foldM=w=>{let f=FM.get(w);if(f===undefined){if(FM.size>20000)FM.clear();FM.set(w,f=fold(w))}return f};
@@ -69,7 +69,7 @@ const alt=w=>{const x=norm(w); return /ة[ً-ْ]*[^ء-ي]*$/.test(w)?fold(x.slic
 const AM=new Map(), altM=w=>{let f=AM.get(w);if(f===undefined){if(AM.size>20000)AM.clear();AM.set(w,f=alt(w))}return f};
 // the opening formulas are not part of the text unless it starts with them
 const OPEN_=['اعوذ بالله من الشيطان الرجيم','بسم الله الرحمن الرحيم'].map(s=>s.split(' ').map(fold));
-function intro(toks,first){let i=0; for(const f of OPEN_){if(first&&f.slice(0,2).includes(first))continue; let k=0; while(k<f.length&&i+k<toks.length&&score(toks[i+k],f[k])>=.75)k++; if(k>1||k&&i+k===toks.length)i+=k} return i}
+function intro(toks,first){let i=0; for(const f of OPEN_){if(first&&f.slice(0,2).some(x=>score(first,x)>=.75))continue; let k=0; while(k<f.length&&i+k<toks.length&&score(toks[i+k],f[k])>=.75)k++; if(k>1||k&&i+k===toks.length)i+=k} return i}
 const SALLA='صلى الله عليه وسلم'.split(' ').map(fold);   // some recognizers write it as one sign
 function align(rawTokens,exp,hints,start,map){
   const tok=[], idx=[], brk=new Set(); rawTokens.forEach((x,i)=>{if(x===BREAK){brk.add(tok.length);return}
@@ -154,6 +154,8 @@ function align(rawTokens,exp,hints,start,map){
     if(e-k<3)for(let q=k;q<=e;q++){st[ops[q][2]]=1;soft.add(ops[q][2])} k=e}
   // nothing said before a far first match: the reader began from there, the words before it are not mistakes
   let f=s0; while(f<p&&st[f]!==1)f++; if(f<p&&f-s0>=12)for(let w=s0;w<f;w++){st[w]=4;delete sub[w]}
+  // the number of a list item («١») is not always read aloud
+  for(let w=s0;w<p;w++)if(st[w]===2&&isNum(F[w])){st[w]=1;delete sub[w]}
   for(let w=s0;w<p;w++)if(hint(w)&&st[w]!==4)st[w]=3;
   return end(p);
 }
