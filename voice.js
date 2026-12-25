@@ -285,7 +285,7 @@ function modeSwitch(btn,after){
     window.UI&&window.UI.toast&&window.UI.toast(engine()==='self'?'سجّل واسمع: بتسمّع، وبعدين بتسمع حالك والنص قدامك وبتعلّم غلطاتك':'تعرّف تلقائي: بيسمعك وبيعلّم الكلمات وإنت بتقرأ')};
   // the same choice made in settings
   addEventListener('ui-asr',()=>{if(btn.classList.contains('live'))return; after&&after(); paint()});
-  btn.after(b); paint(); return {paint};
+  const r=document.getElementById('vRec'); if(r)r.closest('.in').prepend(b); else btn.after(b); paint(); return {paint};
 }
 const arN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 window.VOICE={BREAK,heardNote,norm,fold,score,align,harakat,harakNote,best,LANGS,engine,setEngine,W,IOS,selfRec,reset,modeSwitch};

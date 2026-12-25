@@ -8,6 +8,8 @@ const root = path.join(__dirname, '..'), P = f => path.join(root, f);
 function slim(B) {
   const o = { key: B.key, title: B.title, lsk: B.lsk };
   for (const k of ['prefix', 'unitWord', 'track', 'tracks']) if (B[k] !== undefined) o[k] = B[k];
+  // who wrote it, for the library's search
+  o.by = [...new Set([B.sub, B.nazim, ...(B.poems || []).map(p => p.nazim)].filter(Boolean))].join(' · ');
   if (B.poems) o.poems = B.poems.map(p => ({ id: p.id, title: p.title, n: p.verses.length }));
   else o.chapters = (B.chapters || []).map(c => ({ id: c.id, title: c.title, units: c.units.map(u => u.kind ? { id: u.id, kind: u.kind } : { id: u.id }) }));
   return o;

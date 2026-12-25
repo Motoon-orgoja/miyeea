@@ -9,6 +9,7 @@ const norm=s=>s.replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g
 const fields=[...new Set([...UI.FIELDS,...B.map(x=>x.c||'')])].filter(c=>B.some(x=>(x.c||'')===c));
 const inField=(x,f)=>!f||(f[0]==='@'?(UI.MADHAHIB.find(m=>m[0]===f.slice(1))||[0,[]])[1].includes(x.key):(x.c||'')===f);
 const size=x=>{const n=(by[x.key]||{}).total||0;return n<=100?'s':n<=500?'m':'l'};
+const text=x=>x._s||(x._s=norm(x.t+' '+x.d+' '+(x.c||'')+' '+(((by[x.key]||{}).b||{}).by||'')));
 const FEW=innerWidth<700?4:6;
 
 function item(x){
@@ -26,9 +27,11 @@ function section(title,items,all,mk){
   if(!all&&items.length>FEW){const b=el('button','btn more','كمان '+ar(items.length-FEW));b.type='button';b.onclick=()=>{items.slice(FEW).forEach(x=>g.append(item(x)));b.remove()};s.append(b)}
   return s}
 function draw(){
-  const w=norm(q.value.trim()),hit=x=>inField(x,S.f)&&(!S.l||size(x)===S.l)&&(!w||norm(x.t+' '+x.d+' '+(x.c||'')).includes(w));
+  const w=norm(q.value.trim()),hit=x=>inField(x,S.f)&&(!S.l||size(x)===S.l)&&(!w||w.split(/\s+/).every(k=>text(x).includes(k)));
   const out=[],plain=!w&&!S.f&&!S.l;
-  if(plain){const m=B.filter(x=>UI.started(x.key));if(m.length)out.push(section('اللي بحفظها',m,true,mineItem))}
+  if(plain){const m=B.filter(x=>UI.started(x.key));if(m.length)out.push(section('اللي بحفظها',m,true,mineItem));
+    // UI.BOOKS grows at its end, so the last ones are the latest to arrive
+    out.push(section('وصل جديد',B.filter(x=>!UI.started(x.key)).slice(-10).reverse()))}
   let n=0;
   if(S.f){const xs=B.filter(hit);n=xs.length;if(n)out.push(section(S.f[0]==='@'?'المذهب ال'+S.f.slice(1):S.f,xs,true))}
   else fields.forEach(c=>{const xs=B.filter(x=>(x.c||'')===c&&hit(x));n+=xs.length;if(xs.length)out.push(section(c,xs,!plain))});
