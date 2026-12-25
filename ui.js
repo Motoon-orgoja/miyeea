@@ -188,6 +188,8 @@ const BOOKS=[
   {key:'muwatta',c:'الحديث',lsk:'mutoon_muwatta_v1',url:'muwatta.html',t:'موطأ الإمام مالك',d:'أحاديث وآثار بأسانيدها في ٦١ كتابًا · ١٨٥٤ حديثًا وأثرًا'},
   {key:'saqt',c:'الشعر العربي',lsk:'mutoon_saqt_v1',url:'saqt.html',t:'لامية المعري',d:'الشعر العربي · ٤١ بيتًا'},
   {key:'muthaqqib',c:'الشعر العربي',lsk:'mutoon_muthaqqib_v1',url:'muthaqqib.html',t:'نونية المثقب العبدي',d:'الشعر العربي · ٤٢ بيتًا'},
+  {key:'fadailquran',c:'الحديث',lsk:'mutoon_fadailquran_v1',url:'fadailquran.html',t:'فضائل القرآن للدارمي',d:'فضل القرآن وسوره · ١٩٨ حديثًا وأثرًا في ٣٥ بابًا'},
+  {key:'raqaq',c:'الحديث',lsk:'mutoon_raqaq_v1',url:'raqaq.html',t:'الرقاق للدارمي',d:'رقائق وصفة الجنة والنار · ١٤٤ حديثًا في ١٢٢ بابًا'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
 const MADHAHIB=[['حنفي',['qudouri','tuhfatullab','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
