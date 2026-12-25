@@ -1,66 +1,7 @@
 /* ---------- the day across every book ----------
-   home.html loads data/index.js (tools/build-index.js): each text's keys, poems (n = verses) and chapter unit ids, no text. Nothing here writes progress: it reads each page's
+   home.html loads data/index.js and progress.js (tools/build-index.js): each text's keys, poems (n = verses) and chapter unit ids, no text. Nothing here writes progress: it reads each page's
    saved state, works out what that page will ask for today (the same rules the engines apply), and links to it. */
-const PAGE={mutammima:'mutammima.html',sanusiyya:'sanusiyya.html',kawkab:'kawkab.html',alfiyyasuyuti:'alfiyyasuyuti.html',khazrajiyya:'khazrajiyya.html',tuhfatullab:'tuhfatullab.html',alfiyyasira:'alfiyyasira.html',nazimatuzzahr:'nazimatuzzahr.html',humma:'humma.html',ibnrumi:'ibnrumi.html',tihami:'tihami.html',barada:'barada.html',umariyya:'umariyya.html',shabbi:'shabbi.html',urwa:'urwa.html',quss:'quss.html',afwah:'afwah.html',laqit:'laqit.html',abid:'abid.html',nabigha:'nabigha.html',jamsahihayn:'jamsahihayn.html',muharrar:'muharrar.html',lulu:'lulu.html',mundhiri:'mundhiri.html',tajrid:'tajrid.html',awam:'awam.html',shabrawi:'shabrawi.html',kalim:'kalim.html',likullimri:'likullimri.html',muallim:'muallim.html',lughatuna:'lughatuna.html',hamasa:'hamasa.html',taiyyaqadar:'taiyyaqadar.html',sayrsaadi:'sayrsaadi.html',muthallath:'muthallath.html',maqsura:'maqsura.html',thana:'thana.html',khansa:'khansa.html',abudhuayb:'abudhuayb.html',ibnzurayq:'ibnzurayq.html',maarri:'maarri.html',farazdaq:'farazdaq.html',mimiyya:'mimiyya.html',kalwadhaniyya:'kalwadhaniyya.html',sakhawiyya:'sakhawiyya.html',khaqaniyya:'khaqaniyya.html',madaih:'madaih.html',waharraqalbah:'waharraqalbah.html',munfarija:'munfarija.html',malikrayb:'malikrayb.html',abufiras:'abufiras.html',ammuriyya:'ammuriyya.html',samawal:'samawal.html',ibnabb:'ibnabb.html',mustarshidin:'mustarshidin.html',ayyuhalwalad:'ayyuhalwalad.html',banatsuad:'banatsuad.html',bidaya:'bidaya.html',shafiidiwan:'shafiidiwan.html',mutanabbihikam:'mutanabbihikam.html',zuhdabulatahiya:'zuhdabulatahiya.html',rundiyya:'rundiyya.html',bustiyya:'bustiyya.html',lamiyyatajam:'lamiyyatajam.html',wasiyyasughra:'wasiyyasughra.html',ilbiri:'ilbiri.html',lamiyyatarab:'lamiyyatarab.html',labid:'labid.html',zuhayr:'zuhayr.html',tarafa:'tarafa.html',imru:'imru.html',harith:'harith.html',antara:'antara.html',amr:'amr.html',maqsud:'maqsud.html',qawaidirab:'qawaidirab.html',durarlawami:'durarlawami.html',miatmaani:'miatmaani.html',isaghuji:'isaghuji.html',sullamwusul:'sullamwusul.html',lamiyyataymiyya:'lamiyyataymiyya.html',rajab:'rajab.html',aqila:'aqila.html',sharhsunna:'sharhsunna.html',usulsunna:'usulsunna.html',kashf:'kashf.html',usulsitta:'usulsitta.html',shurut:'shurut.html',nawaqid:'nawaqid.html',shudhur:'shudhur.html',qahtaniyya:'qahtaniyya.html',dalil:'dalil.html',umdasalik:'umdasalik.html',bina:'bina.html',jawharmaknun:'jawharmaknun.html',qurra:'qurra.html',durrabahiyya:'durrabahiyya.html',adab:'adab.html',usultafsir:'usultafsir.html',lumaa:'lumaa.html',hairiyya:'hairiyya.html',wasitiyya:'wasitiyya.html',tawhid:'tawhid.html',iraqi:'iraqi.html',safariniyya:'safariniyya.html',qawaidarba:'qawaidarba.html',thalatha:'thalatha.html',maraqi:'maraqi.html',hadramiyya:'hadramiyya.html',kanz:'kanz.html',tuhfamuluk:'tuhfamuluk.html',safina:'safina.html',zad:'zad.html',risala:'risala.html',siraji:'siraji.html',akhsar:'akhsar.html',qawaidusul:'qawaidusul.html',ashmawiyya:'ashmawiyya.html',umdafiqh:'umdafiqh.html',ibnashir:'ibnashir.html',nukhba:'nukhba.html',tayyiba:'tayyiba.html',wardiyya:'wardiyya.html',qawaid:'qawaid.html',bulugh:'bulugh.html',nuridah:'nuridah.html',abushuja:'abushuja.html',imriti:'imriti.html',waraqat:'waraqat.html',mulha:'mulha.html',amali:'amali.html',jawhara:'jawhara.html',tahawiyya:'tahawiyya.html',gharami:'gharami.html',kharida:'kharida.html',zamzami:'zamzami.html',akhdari:'akhdari.html',qatr:'qatr.html',lamiyya:'lamiyya.html',sullam:'sullam.html',alfiyya:'alfiyya.html',durra:'durra.html',rahabiyya:'rahabiyya.html',umda:'umda.html',usul:'usul.html',zubad:'zubad.html',ajurrumiyya:'ajurrumiyya.html',nawawi:'nawawi.html',bayquniyya:'bayquniyya.html',tuhfa:'tuhfa.html',miyeea:'./',munajat:'munajat.html',shatibiyya:'shatibiyya.html',jazariyya:'jazariyya.html',riyad:'riyad.html',qudouri:'qudouri.html'};
-const $=id=>document.getElementById(id);
-const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const today=()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Amman'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
-const addDays=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
-const dayName=d=>{try{return new Intl.DateTimeFormat(window.LANG==='en'?'en-GB':'ar-JO',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'))}catch(e){return d}};
-const get=k=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}};
-const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-const T=today();
-
-// verse books: the current poem's ward, old-memorisation reviews due in any poem, and the weekly recitation day
-function poemBook(b){
-  const multi=b.poems.length>1, cur=multi?(get(b.prefix+'cur')||b.poems[0].id):b.poems[0].id;
-  const all=b.poems.map(p=>({p,s:get(multi?b.lsk+':'+p.id:b.lsk)})).filter(x=>x.s);
-  const r={b,started:all.length>0,tasks:[],days:new Set(),done:0,total:0,unit:'بيت'};
-  const vn=p=>p.n??p.verses.length;
-  b.poems.forEach(p=>r.total+=vn(p));
-  all.forEach(({p,s})=>{
-    // memorised = the verses up to s.mem plus any old-memorisation ranges
-    const known=new Set(); for(let i=1;i<=Math.min(s.mem||0,vn(p));i++)known.add(i);
-    (s.oldB||[]).forEach(c=>{for(let i=c.a;i<=c.b;i++)known.add(i)}); r.done+=known.size;
-    (s.log||[]).forEach(x=>r.days.add(x.d)); (s.tasmee||[]).forEach(x=>r.days.add(x.d)); Object.keys(s.olog||{}).forEach(d=>r.days.add(d));
-  });
-  const c=all.find(x=>x.p.id===cur);
-  if(c){const {p,s}=c, N=vn(p), per=s.per||2, win=Math.max(per,s.win||10), goal=s.goal||20;
-    let end=s.end; if(s.day!==T&&s.done&&end<N)end=Math.min(N,end+per);
-    const grow=s.grow&&s.grow.d===T&&s.day===T?s.grow.n:0, from=Math.max(s.old===false?s.start:1,end-win-grow+1), done=s.day===T&&s.done, reps=s.day===T?s.reps:0;
-    r.tasks.push({k:'new',t:`ورد اليوم: الأبيات ${ar(from)}–${ar(end)}`+(multi?` من «${p.title}»`:''),sub:done?'تمّ ✓':`${ar(reps)} من ${ar(goal)} تكرار`,done,min:(end-from+1)*Math.max(0,goal-reps)*.1});
-    const wd=s.wday??5;
-    if(wd===new Date().getDay()&&s.mem>0){const ok=(s.tasmee||[]).some(x=>x.d===T);r.tasks.push({k:'test',t:'التسميع الأسبوعي',sub:ok?'سجّلته ✓':'اليوم موعده',done:ok,min:Math.min(30,s.mem*.15)})}
-  }
-  const due=all.reduce((n,{s})=>n+(s.oldB||[]).filter(x=>x.due<=T).length,0);
-  if(due)r.tasks.push({k:'old',t:'مراجعة المحفوظ القديم',sub:due===1?'مقطع واحد':`${ar(due)} مقاطع`,done:false,min:all.reduce((n,{s})=>n+(s.oldB||[]).filter(x=>x.due<=T).reduce((m,x)=>m+(x.b-x.a+1)*.15,0),0)});
-  else if(all.some(({s})=>s.olog&&s.olog[T]))r.tasks.push({k:'old',t:'مراجعة المحفوظ القديم',sub:'خلصتها ✓',done:true});
-  return r;
-}
-
-// prose books: chapter reviews due, today's new units in the current chapter, and the daily linking recitation
-// the units memorised in the chosen track (see prose-engine.js: full / matn / first)
-function trackUnits(b,s,c){const t=b.tracks&&(s&&s.track||b.track)||'full';if(t==='full')return c.units;const td=Array.isArray(b.tracks)&&b.tracks.find(x=>x.k===t);if(td&&td.kinds)return c.units.filter(u=>td.kinds.includes(u.kind));const h=c.units.filter(u=>u.kind==='hadith');return t==='first'?h.filter(u=>parseInt(u.id,10)===parseInt(h[0].id,10)):h}
-function proseBook(b){
-  const s=get(b.lsk), W=b.unitWord||'حديث', r={b,started:!!s,tasks:[],days:new Set(),done:0,total:0,unit:W,chapters:b.chapters.length,finished:0};
-  b.chapters.forEach(c=>r.total+=trackUnits(b,s,c).length);
-  if(!s)return r;
-  const cards=s.cards||{}, blocks=s.block?{[b.chapters[0].id]:s.block}:(s.blocks||{});
-  const link=typeof s.link==='string'?{[b.chapters[0].id]:s.link}:(s.link||{}), ahead=typeof s.blockAhead==='string'?{[b.chapters[0].id]:s.blockAhead}:(s.blockAhead||{});
-  b.chapters.forEach(c=>{const us=trackUnits(b,s,c),n=us.filter(u=>cards[u.id]).length; r.done+=n; if(us.length&&n===us.length)r.finished++});
-  Object.entries(s.log||{}).forEach(([d,x])=>{if(x.n||x.r)r.days.add(d)});
-  const cur=b.chapters.find(c=>c.id===s.cur)||b.chapters[0];
-  const due=b.chapters.filter(c=>blocks[c.id]&&(blocks[c.id].due<=T||ahead[c.id]===T));
-  if(due.length)r.tasks.push({k:'old',t:due.length===1?`مراجعة «${due[0].title}» كامل`:`مراجعة ${ar(due.length)} أبواب`,sub:due.length>1?due.slice(0,3).map(c=>c.title).join('، ')+(due.length>3?'…':''):'',done:false,min:due.reduce((n,c)=>n+trackUnits(b,s,c).length,0)});
-  const cu=trackUnits(b,s,cur), learned=cu.filter(u=>cards[u.id]).length, left=cu.length-learned;
-  const used=s.newDay===T?s.newCount:0, extra=s.extra&&s.extra.d===T?s.extra.n:0, fresh=Math.min(left,Math.max(0,(s.per||1)+extra-used));
-  if(fresh)r.tasks.push({k:'new',t:`جديد: ${ar(fresh)} ${fresh===1?W:W==='فقرة'?'فقرات':'أحاديث'}`,sub:b.chapters.length>1?'من «'+cur.title+'»':'',done:false,min:fresh*5});
-  else if(used&&left>=0)r.tasks.push({k:'new',t:'الجديد',sub:'حفظته ✓',done:true});
-  if(left&&learned>=2){const ok=link[cur.id]===T;r.tasks.push({k:'recent',t:'الربط',sub:ok?'سمّعته ✓':`سمّع ${ar(learned)} ${W==='فقرة'?'فقرة':'وحدة'} متصلة`,done:ok,min:learned*.75})}
-  return r;
-}
-
-const R=BOOKS.map(b=>b.poems?poemBook(b):proseBook(b));
+const PAGE={mutammima:'mutammima.html',sanusiyya:'sanusiyya.html',kawkab:'kawkab.html',alfiyyasuyuti:'alfiyyasuyuti.html',khazrajiyya:'khazrajiyya.html',tuhfatullab:'tuhfatullab.html',alfiyyasira:'alfiyyasira.html',nazimatuzzahr:'nazimatuzzahr.html',humma:'humma.html',ibnrumi:'ibnrumi.html',tihami:'tihami.html',barada:'barada.html',umariyya:'umariyya.html',shabbi:'shabbi.html',urwa:'urwa.html',quss:'quss.html',afwah:'afwah.html',laqit:'laqit.html',abid:'abid.html',nabigha:'nabigha.html',jamsahihayn:'jamsahihayn.html',muharrar:'muharrar.html',lulu:'lulu.html',mundhiri:'mundhiri.html',tajrid:'tajrid.html',awam:'awam.html',shabrawi:'shabrawi.html',kalim:'kalim.html',likullimri:'likullimri.html',muallim:'muallim.html',lughatuna:'lughatuna.html',hamasa:'hamasa.html',taiyyaqadar:'taiyyaqadar.html',sayrsaadi:'sayrsaadi.html',muthallath:'muthallath.html',maqsura:'maqsura.html',thana:'thana.html',khansa:'khansa.html',abudhuayb:'abudhuayb.html',ibnzurayq:'ibnzurayq.html',maarri:'maarri.html',farazdaq:'farazdaq.html',mimiyya:'mimiyya.html',kalwadhaniyya:'kalwadhaniyya.html',sakhawiyya:'sakhawiyya.html',khaqaniyya:'khaqaniyya.html',madaih:'madaih.html',waharraqalbah:'waharraqalbah.html',munfarija:'munfarija.html',malikrayb:'malikrayb.html',abufiras:'abufiras.html',ammuriyya:'ammuriyya.html',samawal:'samawal.html',ibnabb:'ibnabb.html',mustarshidin:'mustarshidin.html',ayyuhalwalad:'ayyuhalwalad.html',banatsuad:'banatsuad.html',bidaya:'bidaya.html',shafiidiwan:'shafiidiwan.html',mutanabbihikam:'mutanabbihikam.html',zuhdabulatahiya:'zuhdabulatahiya.html',rundiyya:'rundiyya.html',bustiyya:'bustiyya.html',lamiyyatajam:'lamiyyatajam.html',wasiyyasughra:'wasiyyasughra.html',ilbiri:'ilbiri.html',lamiyyatarab:'lamiyyatarab.html',labid:'labid.html',zuhayr:'zuhayr.html',tarafa:'tarafa.html',imru:'imru.html',harith:'harith.html',antara:'antara.html',amr:'amr.html',maqsud:'maqsud.html',qawaidirab:'qawaidirab.html',durarlawami:'durarlawami.html',miatmaani:'miatmaani.html',isaghuji:'isaghuji.html',sullamwusul:'sullamwusul.html',lamiyyataymiyya:'lamiyyataymiyya.html',rajab:'rajab.html',aqila:'aqila.html',sharhsunna:'sharhsunna.html',usulsunna:'usulsunna.html',kashf:'kashf.html',usulsitta:'usulsitta.html',shurut:'shurut.html',nawaqid:'nawaqid.html',shudhur:'shudhur.html',qahtaniyya:'qahtaniyya.html',dalil:'dalil.html',umdasalik:'umdasalik.html',bina:'bina.html',jawharmaknun:'jawharmaknun.html',qurra:'qurra.html',durrabahiyya:'durrabahiyya.html',adab:'adab.html',usultafsir:'usultafsir.html',lumaa:'lumaa.html',hairiyya:'hairiyya.html',wasitiyya:'wasitiyya.html',tawhid:'tawhid.html',iraqi:'iraqi.html',safariniyya:'safariniyya.html',qawaidarba:'qawaidarba.html',thalatha:'thalatha.html',maraqi:'maraqi.html',hadramiyya:'hadramiyya.html',kanz:'kanz.html',tuhfamuluk:'tuhfamuluk.html',safina:'safina.html',zad:'zad.html',risala:'risala.html',siraji:'siraji.html',akhsar:'akhsar.html',qawaidusul:'qawaidusul.html',ashmawiyya:'ashmawiyya.html',umdafiqh:'umdafiqh.html',ibnashir:'ibnashir.html',nukhba:'nukhba.html',tayyiba:'tayyiba.html',wardiyya:'wardiyya.html',qawaid:'qawaid.html',bulugh:'bulugh.html',nuridah:'nuridah.html',abushuja:'abushuja.html',imriti:'imriti.html',waraqat:'waraqat.html',mulha:'mulha.html',amali:'amali.html',jawhara:'jawhara.html',tahawiyya:'tahawiyya.html',gharami:'gharami.html',kharida:'kharida.html',zamzami:'zamzami.html',akhdari:'akhdari.html',qatr:'qatr.html',lamiyya:'lamiyya.html',sullam:'sullam.html',alfiyya:'alfiyya.html',durra:'durra.html',rahabiyya:'rahabiyya.html',umda:'umda.html',usul:'usul.html',zubad:'zubad.html',ajurrumiyya:'ajurrumiyya.html',nawawi:'nawawi.html',bayquniyya:'bayquniyya.html',tuhfa:'tuhfa.html',miyeea:'index.html',munajat:'munajat.html',shatibiyya:'shatibiyya.html',jazariyya:'jazariyya.html',riyad:'riyad.html',qudouri:'qudouri.html'};
 // a text the reader took off the list counts as not begun; one put aside for later stays out of this page
 const stOf=k=>window.UI&&UI.status?UI.status(k):'on';
 const started=R.filter(r=>r.started&&!['dropped','later'].includes(stOf(r.b.key))), rest=R.filter(r=>!r.started||stOf(r.b.key)==='dropped');
@@ -80,16 +21,20 @@ if(BUDGET){let used=0; pending.forEach(({x})=>{used+=x.min||0; x.over=used>BUDGE
 $('dayLbl').textContent=dayName(T);
 const list=$('todayList'); let open=0, allT=0;
 const KIND={new:'جديد',recent:'قريب',old:'قديم',test:'تسميع'};
-const row=(title,state,done)=>{const s=el('summary');s.append(el('i','tdot'+(done?' ok':''),done?'✓':''),el('b','',title),el('small','',state));return s};
+// cover, name over its state, then what to do: «كمّل» opens the text at once (filled for the first one only), a tap elsewhere unfolds the tasks
+let first=true;
+const row=(key,title,state,done,href)=>{const s=el('summary'),t=el('span','tt');t.append(el('b','',title),el('small','',state));s.append(UI.cover(key),t);
+  if(done){const i=el('i','tdot');i.append(UI.icon('check'));s.append(i)}
+  else{const g=el(href?'a':'span','tgo'+(first?' on':''),'كمّل');if(href)g.href=href;first=false;s.append(g)}return s};
 // the tafsir ward, when the reader has a plan
 const TFS=get('mutoon_tafsir_v1');
 if(TFS&&TFS.set!==false){const done=TFS.day===T&&TFS.done, a=el('a','trow');a.href='tafsir.html';
-  a.append(row('ورد التفسير',done?'قرأته':TFS.day===T&&TFS.lbl?TFS.lbl:'بانتظارك',done));list.append(a);allT++;if(!done)open++}
+  a.append(row('tafsir','ورد التفسير',done?'قرأته':TFS.day===T&&TFS.lbl?TFS.lbl:'بانتظارك',done));list.append(a);allT++;if(!done)open++}
 // a text with nothing asked of it today stays out of the list (it is still counted in the statistics)
 active.filter(r=>r.tasks.length).forEach(r=>{
   const pend=r.tasks.filter(x=>!x.done), m=pend.reduce((n,x)=>n+(x.min||0),0); open+=pend.length; allT+=r.tasks.length;
   const d=el('details','trow'+(pend.length?'':' done'));
-  d.append(row(r.b.title,pend.length?(pend.length===1?pend[0].t.replace(/^ورد اليوم: /,''):'باقي '+ar(pend.length))+(m?' · '+mins(m)+' د':''):r.tasks.length?'خلصت':'ما في شي اليوم',!pend.length));
+  d.append(row(r.b.key,r.b.title,pend.length?(pend.length===1?pend[0].t.replace(/^ورد اليوم: /,''):'باقي '+ar(pend.length))+(m?' · '+mins(m)+' د':''):r.tasks.length?'خلصت':'ما في شي اليوم',!pend.length,PAGE[r.b.key]));
   const ul=el('ul','tasks');
   r.tasks.forEach(x=>{const li=el('li',x.done?'done':x.over?'over':'');if(x.k)li.append(el('em','k-'+x.k,KIND[x.k]));li.append(el('span','',x.t));
     const sub=[x.sub,!x.done&&x.min?(x.over?'إذا ضل وقت · ':'')+'⏱ '+mins(x.min)+' د':''].filter(Boolean).join(' · ');if(sub)li.append(el('small','',sub));ul.append(li)});
@@ -97,8 +42,15 @@ active.filter(r=>r.tasks.length).forEach(r=>{
   d.append(ul,go); list.append(d);
 });
 const sum=$('todaySum');
-sum.textContent=!started.length&&!list.children.length?'لسا ما بلّشت بأي متن. اختر متن من «المتون» فوق وابدأ فيه.':!active.length&&!list.children.length?'كل متونك موقوفة.':open?`باقي عليك ${ar(open)} ${open===1?'مهمة':'مهام'}`+(totalMin?` · تقريبًا ${mins(totalMin)} دقيقة`:''):'ما شاء الله، خلصت ورد اليوم 🤍';
+sum.textContent=!started.length&&!list.children.length?'اختار أول متن تحفظه':!active.length&&!list.children.length?'كل متونك موقوفة.':open?`باقي عليك ${ar(open)} ${open===1?'مهمة':'مهام'}`+(totalMin?` · تقريبًا ${mins(totalMin)} دقيقة`:''):'ما شاء الله، خلصت ورد اليوم 🤍';
 sum.classList.toggle('ok',!open&&list.children.length>0);
+if(allT){const b=$('todayBar');b.hidden=false;b.firstElementChild.style.width=(allT-open)/allT*100+'%'}
+// nothing begun yet: a few short, well-known texts to start from, and the way to the library
+if(!started.length&&!list.children.length){
+  sum.classList.add('first'); const g=el('div','starters');
+  [['nawawi','أشهر أحاديث الدين، حديث كل يوم'],['tuhfa','أول منظومة بالتجويد'],['ajurrumiyya','مفتاح النحو'],['miyeea','السيرة النبوية بمئة بيت']].forEach(([k,why])=>{const x=UI.BOOKS.find(z=>z.key===k);if(!x)return;
+    const a=el('a','starter');a.href=PAGE[k];const t=el('span','tt');t.append(el('b','',x.t),el('small','',why));a.append(UI.cover(k),t,UI.icon('go'));g.append(a)});
+  const all=el('a','btn','شوف كل المتون');all.href='library.html'; list.append(g,all)}
 // the daily time: a small button, its choices in a sheet; a word only when today asks for more than that
 if(active.length){
   const tb=el('button','tbtn',BUDGET?'⏱ '+ar(BUDGET)+' د':'⏱ وقتي');tb.type='button';
@@ -143,10 +95,11 @@ if(!started.length)$('progList').append(el('div','empty','بيظهر هون تق
 // the grid runs oldest to newest, a column per week; RTL puts the newest week on the left
 /* circles: my status for friends to see, and the card listing my circles */
 if(window.CIRCLES&&CIRCLES.available){
-  CIRCLES.setStatus({bks:Object.fromEntries(started.slice(0,40).map(r=>[r.b.key,[r.done,r.total,r.tasks.filter(x=>!x.done).length]])),s:streak,d30:last30,td:days.has(T),tf:!!(TFS&&TFS.day===T&&TFS.done),open:active.length?open:-1,tt:allT,v:verses,u:units,
-    bk:active.slice(0,4).map(r=>[r.b.title,r.done,r.total])});
-  CIRCLES.banner($('pushBar'));
-  const cc=$('circleCard'); cc.hidden=false; CIRCLES.card(cc); CIRCLES.fromHash(); addEventListener('hashchange',CIRCLES.fromHash);
+  CIRCLES.setStatus(circleStatus());
+  // a newcomer is not asked for notifications before beginning a text (moving over from Safari still shows)
+  const pb=$('pushBar'); CIRCLES.banner(pb); if(!started.length&&!pb.querySelector('input'))pb.hidden=true;
+  // the circles have their own page; the home page shows the card only to someone who is in one
+  if((get('mutoon_circles')||[]).length){const cc=$('circleCard'); cc.hidden=false; CIRCLES.card(cc)} CIRCLES.fromHash(); addEventListener('hashchange',CIRCLES.fromHash);
 }
 const grid=$('heat'), start=addDays(T,-7*11-((new Date(T+'T12:00:00Z').getUTCDay()+1)%7));
 for(let day=start;day<=T;day=addDays(day,1)){const c=el('i',(days.has(day)?'on':'')+(day===T?' now':''));c.title=dayName(day);grid.append(c)}

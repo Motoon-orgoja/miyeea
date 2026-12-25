@@ -56,13 +56,17 @@ async function browser(){
     s.writeHead(200,{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(s)}).listen(0);
   const port=srv.address().port, base='http://127.0.0.1:'+port+'/';
   const prof=fs.mkdtempSync(path.join(os.tmpdir(),'mutoon-check-'));
-  const ch=spawn(exe,['--headless=new','--remote-debugging-port=0','--user-data-dir='+prof,'--no-first-run','--no-default-browser-check','about:blank'],{stdio:['ignore','ignore','pipe']});
+  const ch=spawn(exe,['--headless=new','--remote-debugging-port=0','--user-data-dir='+prof,'--no-first-run','--no-default-browser-check','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','about:blank'],{stdio:['ignore','ignore','pipe']});
   const wsUrl=await new Promise((res,rej)=>{let b='';const t=setTimeout(()=>rej(new Error('browser did not start')),20000);ch.stderr.on('data',d=>{b+=d;const m=b.match(/ws:\/\/[^\s]+/);if(m){clearTimeout(t);res(m[0])}})});
   const ws=new WebSocket(wsUrl); await new Promise(r=>ws.onopen=r);
   let id=0; const wait={}, handlers=[];
   ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&wait[m.id]){wait[m.id](m);delete wait[m.id]}else handlers.forEach(h=>h(m))};
   const send=(method,params={},sessionId)=>new Promise(r=>{const i=++id;wait[i]=r;ws.send(JSON.stringify({id:i,method,params,sessionId}))});
-  const {result:{targetId}}=await send('Target.createTarget',{url:'about:blank'});
+  const pages=fs.readdirSync(root).filter(f=>f.endsWith('.html'));
+  // one worker = one private browser context (its own storage) with one tab
+  const worker=async(lang,mine)=>{
+  const {result:{browserContextId}}=await send('Target.createBrowserContext');
+  const {result:{targetId}}=await send('Target.createTarget',{url:'about:blank',browserContextId});
   const {result:{sessionId}}=await send('Target.attachToTarget',{targetId,flatten:true});
   const S=(m,p)=>send(m,p,sessionId); let errs=[];
   handlers.push(m=>{if(m.sessionId!==sessionId)return;
@@ -74,10 +78,8 @@ async function browser(){
   await S('Runtime.enable'); await S('Network.enable'); await S('Page.enable');
   const go=async url=>{const done=new Promise(r=>{const h=m=>{if(m.sessionId===sessionId&&m.method==='Page.loadEventFired'){handlers.splice(handlers.indexOf(h),1);r()}};handlers.push(h)});await S('Page.navigate',{url});await done;await new Promise(r=>setTimeout(r,700))};
   const run=async expr=>{const r=await S('Runtime.evaluate',{expression:expr,awaitPromise:true});if(r.result&&r.result.exceptionDetails)errs.push('while testing: '+(r.result.exceptionDetails.exception||{}).description)};
-  const pages=fs.readdirSync(root).filter(f=>f.endsWith('.html'));
-  for(const lang of ['ar','en']){
     await go(base+'home.html'); await run(`localStorage.clear();localStorage.setItem('mutoon_prefs',JSON.stringify({lang:'${lang}'}))`);
-    for(const p of pages){errs=[];await go(base+p);
+    for(const p of mine){errs=[];await go(base+p);
       await run(`(async()=>{const w=t=>new Promise(r=>setTimeout(r,t));
         if(window.UI&&UI.openSettings){UI.openSettings();await w(150);UI.closeSheet()}
         if(window.UI&&UI.openSearch){UI.openSearch();await w(150);UI.closeSheet()}
@@ -86,7 +88,9 @@ async function browser(){
       await new Promise(r=>setTimeout(r,300));
       [...new Set(errs)].forEach(e=>bad(p+' ['+lang+'] '+e));
     }
-  }
+  };
+  // every page in both languages, split between workers that run at the same time
+  const N=4; await Promise.all(['ar','en'].flatMap(l=>Array.from({length:N},(_,w)=>worker(l,pages.filter((_,x)=>x%N===w)))));
   console.log('browser: '+pages.length+' pages × 2 languages opened');
   ws.close(); ch.kill(); srv.close(); try{fs.rmSync(prof,{recursive:true,force:true})}catch(e){}
 }

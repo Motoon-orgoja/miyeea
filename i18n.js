@@ -17,7 +17,7 @@ const SKIP='.bayt,.utext,.gloss,.sharh,.ecard,.ui-hit-t,.ui-preview,.uhead>span:
 const LET=/[ء-ي]/;
 let D=null, RE=null;
 function prep(){
-  D=window.I18N||{}; const keys=Object.keys(D).filter(k=>k.length>1).sort((a,b)=>b.length-a.length);
+  D=window.I18N||{}; const keys=Object.keys(D).filter(k=>k.length>1||k==='د').sort((a,b)=>b.length-a.length);
   const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   RE=keys.length?new RegExp('(?<![\\u0621-\\u064A])(?:'+keys.map(esc).join('|')+')(?![\\u0621-\\u064A])','g'):null;
 }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B7A55">
+<title>المتون</title>
+<link rel="preload" href="fonts/Amiri-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NotoKufiArabic-500_800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المتون">
+<link rel="stylesheet" href="prose.css">
+<link rel="stylesheet" href="ui.css">
+<script src="i18n.js"></script>
+<script src="sync.js"></script>
+<script src="ui.js"></script>
+</head>
+<body>
+<div class="wrap wide">
+  <header>
+    <nav class="books" aria-label="المتون"><a href="library.html" data-book="library" aria-current="page">المتون</a></nav>
+    <h1>المتون</h1>
+    <p id="libN"></p>
+  </header>
+  <div class="libbar">
+    <div class="libtop"><input type="search" id="libQ" class="ui-search" placeholder="دوّر على متن أو فن…" aria-label="دوّر على متن"><select id="libLen" aria-label="طول المتن"></select></div>
+    <div class="lchips" id="libChips" role="group" aria-label="الفن"></div>
+  </div>
+  <div id="lib"></div>
+</div>
+<script src="data/index.js"></script>
+<script src="progress.js"></script>
+<script src="library.js"></script>
+</body>
+</html>

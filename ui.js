@@ -18,7 +18,7 @@ apply();
 
 // every text the site teaches, in the order of the switcher
 const BOOKS=[
-  {key:'miyeea',c:'السيرة النبوية',lsk:'miyeea_progress_v1',url:'./',t:'الأرجوزة الميئية',d:'السيرة النبوية نظمًا · ١٠٠ بيت'},
+  {key:'miyeea',c:'السيرة النبوية',lsk:'miyeea_progress_v1',url:'index.html',t:'الأرجوزة الميئية',d:'السيرة النبوية نظمًا · ١٠٠ بيت'},
   {key:'munajat',c:'الرقائق والأذكار',lsk:'mutoon_munajat_v1:',url:'munajat.html',t:'منظومات المناجاة',d:'٨ قصائد في الأنس بالله'},
   {key:'shatibiyya',c:'القراءات والتجويد',lsk:'mutoon_shatibiyya_v1',url:'shatibiyya.html',t:'الشاطبية',d:'حرز الأماني في القراءات السبع'},
   {key:'jazariyya',c:'القراءات والتجويد',lsk:'mutoon_jazariyya_v1',url:'jazariyya.html',t:'المقدمة الجزرية',d:'أحكام التجويد · ١٠٩ أبيات'},
@@ -176,7 +176,7 @@ const BOOKS=[
   {key:'mutammima',c:'النحو',lsk:'mutoon_mutammima_v1',url:'mutammima.html',t:'متممة الآجرومية',d:'متمّمة لمسائل الآجرومية · ٢٩ بابًا'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
-const MADHAHIB=[['حنفي',['qudouri','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
+const MADHAHIB=[['حنفي',['qudouri','tuhfatullab','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
   ['شافعي',['abushuja','safina','hadramiyya','umdasalik','zubad','waraqat','imriti','rahabiyya']],['حنبلي',['umdafiqh','akhsar','dalil','zad','qawaidusul']]];
 // the order of fields in the texts sheet
 const FIELDS=['القراءات والتجويد','علوم القرآن','العقيدة','الحديث','مصطلح الحديث','الفقه','أصول الفقه','القواعد الفقهية','الفرائض','النحو','الصرف','البلاغة','المنطق','السيرة النبوية','الرقائق والأذكار','الآداب والرقائق','التزكية والرقائق','الشعر العربي'];
@@ -184,6 +184,38 @@ const FIELDS=['القراءات والتجويد','علوم القرآن','ال�
 /* ---------- small helpers ---------- */
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+/* one line-icon set for the shell (24px grid, drawn with the text colour) */
+const ICONS={
+  today:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',
+  books:'<path d="M5 4h3v16H5zM10 4h3v16h-3zM15.5 5l3-.7 3 15-3 .7z"/>',
+  quran:'<path d="M12 6.5C10 5 7 4.5 3.500 4.800V18c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500zM12 6.500v13.200"/>',
+  circle:'<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5.200a3.500 3.500 0 0 1 0 6.600M18 14.500c2 .8 3.200 2.600 3.500 5.500"/>',
+  search:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',
+  gear:'<path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/>',
+  listen:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.500" height="6.500" rx="2"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="2"/>',
+  back:'<path d="M9 5l7 7-7 7"/>', go:'<path d="M15 5l-7 7 7 7"/>',
+  target:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
+  shuffle:'<path d="M3 7h4l9 10h5M3 17h4l2.500-2.800M13.500 9.800L16 7h5M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500"/>',
+  plan:'<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>', repeat:'<path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
+  eye:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+  clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>', pen:'<path d="M4 20l1-4.500L15.500 5l3.500 3.500L8.500 19zM13 7.500l3.500 3.500"/>',
+  spark:'<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>', check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>', more:'<path d="M6 12h.01M12 12h.01M18 12h.01"/>'};
+const icon=n=>{const i=el('span','ic');i.setAttribute('aria-hidden','true');i.innerHTML='<svg viewBox="0 0 24 24">'+(ICONS[n]||'')+'</svg>';return i};
+/* a small book cover: one colour per family of fields, so a text is recognised before its name is read */
+const HUE={'القراءات والتجويد':'q','علوم القرآن':'q','السيرة النبوية':'s','العقيدة':'a','الحديث':'h','مصطلح الحديث':'h','الفقه':'f','أصول الفقه':'f','القواعد الفقهية':'f','الفرائض':'f','النحو':'n','الصرف':'n','البلاغة':'n','المنطق':'n','الشعر العربي':'p'};
+function cover(key){const b=BOOKS.find(x=>x.key===key),c=el('span','cv cv-'+(key==='tafsir'?'q':b?HUE[b.c]||'r':'r'));c.setAttribute('aria-hidden','true');
+  c.innerHTML='<svg viewBox="0 0 40 52"><rect class="fr" x="7.500" y="4.500" width="28" height="43" rx="1.500"/><path class="st" d="M21.500 17l2.600 3.700 4.500-.8-.8 4.500 3.700 2.600-3.700 2.600.8 4.500-4.500-.8-2.600 3.700-2.600-3.700-4.500.8.800-4.500-3.700-2.600 3.700-2.600-.8-4.500 4.500.8z"/></svg>';return c}
+/* leading emoji on buttons and labels are drawn as line icons (after translation, so the dictionary still matches) */
+const EMO={'🎯':'target','🔀':'shuffle','📝':'plan','📚':'books','🎧':'listen','🔁':'repeat','✨':'spark','🔔':'bell','👥':'circle','➕':'plus','🎤':'mic','👁':'eye','⏱':'clock','📖':'quran','🖍':'pen'};
+const EMORE=new RegExp('^\\s*('+Object.keys(EMO).join('|')+')[\\uFE0E\\uFE0F]?\\s*');
+const ICSEL='.btn,.ann-btn,.ui-lbl,.tbtn,.modes button,.eyebrow,.pushbar b,.ui-peek';
+function iconize(r){(r.matches&&r.matches(ICSEL)?[r]:[]).concat(r.querySelectorAll?[...r.querySelectorAll(ICSEL)]:[]).forEach(b=>{
+  const n=b.firstChild;if(!n||n.nodeType!==3)return;const t=window.T?window.T(n.nodeValue):n.nodeValue,m=t.match(EMORE);if(!m)return;
+  n.nodeValue=t.slice(m[0].length);b.prepend(icon(EMO[m[1]]));b.classList.add('has-ic')})}
+function watchIcons(){iconize(document.body);new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData'){const p=m.target.parentElement;if(p)iconize(p)}
+  else{if(m.addedNodes.length&&m.target.matches&&m.target.matches(ICSEL))iconize(m.target);m.addedNodes.forEach(n=>{if(n.nodeType===1&&!n.closest('.verses'))iconize(n)})}})).observe(document.body,{subtree:true,childList:true,characterData:true})}
 let toastT=null;
 // a short message at the bottom; with an action (e.g. «تراجع») it stays longer and takes taps
 function toast(msg,action){
@@ -409,34 +441,15 @@ function readOffer(){
   if(location.hash==='#read'){history.replaceState(null,'',location.pathname+location.search);readText()}
 }
 function openBooks(){
-  const b=sheet('المتون');
-  b.append(el('p','ui-hint','المتون اللي بتحفظها بتطلع بـ«وردي اليوم». اكبس على وضع المتن (فعّال ▾) لتوقفه أو تحطّه على جنب أو تشيله. وأي متن جديد بتقدر تطّلع عليه قبل ما تبدأ فيه.'));
-  // a filter box once the list is long; the texts being memorised come first, then every text grouped by field
-  // (in the order of FIELDS, then any other field in the order it first appears)
-  const q=el('input','ui-search'); q.type='search'; q.placeholder='🔍 دوّر على متن أو فن…';
-  if(BOOKS.length>12)b.append(q);
-  // two views: by field, or the four schools with each one's texts (the rest stay grouped by field after them)
-  let by='field'; try{by=localStorage.getItem('ui_booksBy')||'field'}catch(e){}
-  const tabs=el('div','ui-seg ui-by'), tb=[['field','حسب الفن'],['madh','حسب المذهب']].map(([k,t])=>{const x=el('button','',t);x.type='button';x.setAttribute('role','radio');x.onclick=()=>{by=k;try{localStorage.setItem('ui_booksBy',k)}catch(e){}paintTabs();draw()};tabs.append(x);return[k,x]});
-  const paintTabs=()=>tb.forEach(([k,x])=>x.setAttribute('aria-checked',String(k===by))); tabs.setAttribute('role','radiogroup'); paintTabs(); b.append(tabs);
-  // the daily tafsir ward lives on its own page
-  const tfl=el('a','ui-book-link');tfl.href='tafsir.html';tfl.append(el('b','','📖 ورد التفسير'),el('small','','آيات كل يوم مع التفاسير اللي بتختارها'));const tfr=el('div','ui-book'+(CUR==='tafsir'?' cur':''));tfr.append(tfl);b.append(tfr);
-  const list=el('div'); b.append(list);
-  const fields=[...new Set([...FIELDS,...BOOKS.map(x=>x.c||'')])].filter(c=>BOOKS.some(x=>(x.c||'')===c));
-  const norm=s=>s.replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
-  function draw(){
-    list.replaceChildren(); const w=norm(q.value.trim()), hit=x=>!w||norm(x.t+' '+x.d+' '+(x.c||'')).includes(w);
-    const mine=w||by==='madh'?[]:BOOKS.filter(x=>started(x.key)&&status(x.key)!=='later'), aside=w||by==='madh'?[]:BOOKS.filter(x=>started(x.key)&&status(x.key)==='later');
-    const madh=by==='madh'?MADHAHIB.flatMap(([m,ks])=>ks.map(k=>BOOKS.find(x=>x.key===k)).filter(x=>x&&hit(x)).map(x=>[x,'🕌 المذهب ال'+m])):[];
-    const taken=[...mine,...aside,...madh.map(r=>r[0])], rest=fields.flatMap(c=>BOOKS.filter(x=>(x.c||'')===c&&hit(x)&&!taken.includes(x)).map(x=>[x,(madh.length?'مشترك · ':'')+c]));
-    const rows=[...mine.map(x=>[x,'📖 اللي بحفظها']),...aside.map(x=>[x,'⏳ برجعلها بعدين']),...madh,...rest];
-    if(!rows.length)list.append(el('p','ui-hint','ما لقيت متن بهالاسم.'));
-    rows.forEach(([x,c],k)=>{if(c&&(k===0||rows[k-1][1]!==c))list.append(el('div','ui-lbl',c)); list.append(bookRow(x))});
-  }
-  q.oninput=draw; draw();
+  const b=sheet('متوني');
+  const mine=BOOKS.filter(x=>started(x.key)&&status(x.key)!=='later'), aside=BOOKS.filter(x=>started(x.key)&&status(x.key)==='later');
+  if(!mine.length&&!aside.length)b.append(el('p','ui-hint','لسا ما بلّشت بأي متن.'));
+  const col=(rows,t)=>{if(!rows.length)return;const c=el('div','ui-col');if(t)c.append(el('div','ui-lbl',t));rows.forEach(x=>c.append(bookRow(x)));b.append(c)};
+  col(mine);col(aside,'برجعلها بعدين');
+  const a=el('a','btn primary','كل المتون');a.href='library.html';b.append(a);
 }
 function bookRow(x){
-    const row=el('div','ui-book'+(x.key===CUR?' cur':'')+(isPaused(x.key)?' paused':''));
+    const row=el('div','ui-book'+(x.key===CUR?' cur':'')+(isPaused(x.key)?' paused':''));row.append(cover(x.key));
     const a=el('a','ui-book-link');a.href=x.url;a.append(el('b','',x.t),el('small','',x.d));row.append(a);
     if(started(x.key)){const st=status(x.key),t=el('button','ui-switch'+(st==='on'?' on':''),{on:'فعّال',paused:'موقوف',later:'معلّق'}[st]+' ▾');t.type='button';t.title='غيّر وضع المتن';
       t.onclick=()=>openStatus(x.key);row.append(t)}
@@ -448,7 +461,7 @@ function pausedBanner(){
   if(!CUR||CUR==='home'||!isPaused(CUR))return; const bar=document.querySelector('.ui-bar'); if(!bar)return;
   const st=status(CUR),n=el('div','ui-nudge'); n.append(el('span','',st==='dropped'?'شلت هالمتن من محفوظاتك. تقدمك القديم فيه لسا محفوظ.':st==='later'?'هالمتن حاطّه على جنب لترجعله بعدين، وما بيطلع بـ«وردي اليوم».':'هالمتن موقوف، وما بيطلع بـ«وردي اليوم».'));
   const go=el('button','btn primary',st==='dropped'?'رجّعه لمحفوظاتي':'رجّعه لوردي'); go.onclick=()=>{setPaused(CUR,false);n.remove();toast('رجع لوردك اليومي ✓')};
-  const row=el('div','ui-row'); row.append(go); n.append(row); bar.after(n);
+  const row=el('div','ui-row'); row.append(go); n.append(row); (document.querySelector('.wrap>header')||bar).after(n);
 }
 
 /* ---------- search across every text ----------
@@ -511,21 +524,36 @@ function openSearch(){
 
 /* ---------- the app bar replaces each page's list of book links ---------- */
 let CUR='';
+/* Every page: search and settings at the top. The four main pages (hubs) also get a bar at the bottom on a phone; a text
+   page keeps its bottom edge free for its own tools and gets a way back instead. On a wide screen one side column
+   carries all of it, with the texts being memorised. */
+const HUBS=[['home','home.html','وردي','today'],['library','library.html','المتون','books'],['tafsir','tafsir.html','التفسير','quran'],['circles','circles.html','حلقاتي','circle']];
 function mountBar(){
   const nav=document.querySelector('nav.books'); if(!nav)return;
   const c=nav.querySelector('[aria-current="page"]')||[...nav.querySelectorAll('a')].find(a=>a.dataset.book&&document.body.dataset.book===a.dataset.book);
   CUR=c?c.dataset.book:'';
-  const bar=el('div','ui-bar');
-  const home=el('a','ui-tab'+(CUR==='home'?' on':''));home.href='home.html';home.innerHTML='<span aria-hidden="true">☀︎</span> وردي اليوم';
-  const books=el('button','ui-tab'+(CUR&&CUR!=='home'?' on':''));books.type='button';
-  const cb=BOOKS.find(b=>b.key===CUR); books.innerHTML='<span aria-hidden="true">📚</span> '+(cb?cb.t:'المتون')+' <span class="ui-caret" aria-hidden="true">▾</span>';
-  books.onclick=openBooks;
-  const set=el('button','ui-ico');set.type='button';set.setAttribute('aria-label','الإعدادات');set.textContent='⚙︎';set.onclick=openSettings;
-  // a listen button when the text has recordings (data/media.js)
-  const lis=el('button','ui-ico');lis.type='button';lis.setAttribute('aria-label','استمع');lis.textContent='🎧';lis.onclick=openListen;
-  lis.hidden=!(window.MEDIA&&window.MEDIA[CUR]);
-  const sr=el('button','ui-ico');sr.type='button';sr.setAttribute('aria-label','ابحث');sr.textContent='🔍';sr.onclick=openSearch;
-  bar.append(home,books,sr,lis,set); nav.replaceWith(bar);
+  const hub=HUBS.some(h=>h[0]===CUR), hd=nav.parentElement, h1=hd.querySelector('h1'), p=hd.querySelector('p');
+  const tool=(name,label,fn)=>{const b=el(typeof fn==='string'?'a':'button','ui-ico');if(typeof fn==='string')b.href=fn;else{b.type='button';b.onclick=fn}b.setAttribute('aria-label',label);b.title=label;b.append(icon(name));return b};
+  const links=cls=>{const n=el('nav',cls);n.setAttribute('aria-label','الصفحات الرئيسية');HUBS.forEach(([k,u,t,i])=>{const a=el('a');a.href=u;a.append(icon(i),el('span','',t));if(k===CUR)a.setAttribute('aria-current','page');n.append(a)});return n};
+  const bar=el('div','ui-bar'), tools=el('div','ui-tools'), tt=el('div','ui-tt'); if(h1)tt.append(h1); if(p)tt.append(p);
+  if(!hub)tools.append(tool('books','متوني',openBooks));
+  tools.append(tool('search','ابحث',openSearch),tool('gear','الإعدادات',openSettings));
+  if(hub){bar.append(tt,tools);nav.replaceWith(bar);document.body.append(links('ui-nav'))}
+  else{
+    const back=el('a','ui-back');back.href='home.html';back.append(icon('back'),el('span','','وردي'));bar.append(back,tools);
+    const head=el('div','ui-head');head.append(cover(CUR),tt);
+    // a listen button when the text has recordings (data/media.js)
+    if(window.MEDIA&&window.MEDIA[CUR]){const l=el('button','btn ui-listen');l.type='button';l.append(icon('listen'),el('span','','استمع'));l.onclick=openListen;head.append(l)}
+    nav.replaceWith(bar);bar.after(head);
+  }
+  document.body.classList.add('ui-shell',hub?'ui-hub':'ui-text');
+  // the side column (wide screens)
+  const side=el('aside','ui-side'), brand=el('a','ui-brand');brand.href='home.html';const im=el('img');im.src='icons/icon-192.png';im.alt='';brand.append(im,el('b','','حفظ المتون'));
+  side.append(brand,links('ui-sidenav'));
+  const mine=BOOKS.filter(x=>started(x.key)&&status(x.key)==='on');
+  if(mine.length){const l=el('div','ui-mine');l.append(el('div','ui-lbl','اللي بحفظها'));mine.slice(0,8).forEach(x=>{const a=el('a');a.href=x.url;a.append(cover(x.key),el('b','',x.t));if(x.key===CUR)a.setAttribute('aria-current','page');l.append(a)});side.append(l)}
+  const ft=el('div','ui-sidefoot');[['search','ابحث',openSearch],['gear','الإعدادات',openSettings]].forEach(([i,t,f])=>{const b=el('button');b.type='button';b.append(icon(i),el('span','',t));b.onclick=f;ft.append(b)});
+  side.append(ft);document.body.prepend(side);
 }
 /* ---------- self-recitation, word by word («كلمة كلمة») ----------
    Every word starts hidden. The reader recites from memory and reveals the next word to check it, or a whole verse /
@@ -777,7 +805,7 @@ function showIntro(must){
   const vis=()=>{if(document.visibilityState==='visible'&&!userPaused&&!v.ended)start()};document.addEventListener('visibilitychange',vis);
   start();
 }
-ready(()=>{mountBar();mountFab();wake();apply();pausedBanner();nudges();setTimeout(readOffer,0);introGate()});
+ready(()=>{mountBar();watchIcons();mountFab();wake();apply();pausedBanner();nudges();setTimeout(readOffer,0);introGate()});
 
 /* ---------- graded fading: hide a growing share of the words (level 1–4 = a quarter … all) ----------
    The words hidden at a level stay hidden at every higher level, and words the reader slipped on before (.wk) hide first,
@@ -922,5 +950,5 @@ if(window.visualViewport&&/iPad|iPhone|iPod/.test(navigator.userAgent)){
   fix(); window.vvFix=fix;
 }
 
-window.UI={showIntro,status,setStatus,openStatus,readText,similar,quiz,play,playQueue,openListen,mediaFor:k=>mediaFor(k||CUR),toast,fade,fadeBar,fadeLevel:()=>P.fade,reveal,isPaused,setPaused,started,sheet,closeSheet,prefs:()=>P,setPref:(k,v)=>{P[k]=v;save()},openSettings,openBooks,openSearch,report,certificate,recSave,recPatch,recShare,openRecordings,BOOKS,FIELDS};
+window.UI={icon,cover,MADHAHIB,bookRow,showIntro,status,setStatus,openStatus,readText,similar,quiz,play,playQueue,openListen,mediaFor:k=>mediaFor(k||CUR),toast,fade,fadeBar,fadeLevel:()=>P.fade,reveal,isPaused,setPaused,started,sheet,closeSheet,prefs:()=>P,setPref:(k,v)=>{P[k]=v;save()},openSettings,openBooks,openSearch,report,certificate,recSave,recPatch,recShare,openRecordings,BOOKS,FIELDS};
 })();

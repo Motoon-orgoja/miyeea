@@ -26,17 +26,28 @@
 .tbtn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:4px 12px;font:inherit;font-size:12.5px;cursor:pointer;flex:none}
 .tover{font-size:12.5px;color:var(--gold);margin:0}
 #todayList{display:flex;flex-direction:column}
+.today .bar{height:6px}
 .trow{border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .trow:first-child{border-top:0}
-.trow>summary,a.trow>summary{display:flex;align-items:center;gap:10px;padding:12px 2px;cursor:pointer;list-style:none}
+.trow>summary{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;list-style:none}
 .trow>summary::-webkit-details-marker{display:none}
-.trow summary b{font-family:var(--verse);font-size:20px;font-weight:700;flex:none}
-.trow summary small{color:var(--muted);font-size:12.5px;margin-inline-start:auto;text-align:left}
-.tdot{width:20px;height:20px;border-radius:50%;border:2px solid var(--gold);flex:none;font-style:normal;font-size:12px;display:grid;place-items:center;color:#fff}
-.tdot.ok{background:var(--accent);border-color:var(--accent)}
-.trow.done summary b{color:var(--muted)}
-.trow[open]{padding-bottom:12px}.trow[open]>summary small{display:none}
+.tt{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.45}
+.tt b{font-family:var(--verse);font-size:calc(20px*var(--us));font-weight:700}
+.tt small{color:var(--muted);font-size:calc(13px*var(--us))}
+.tgo{flex:none;display:inline-grid;place-items:center;min-height:44px;min-width:72px;padding:0 14px;border-radius:12px;font-weight:700;font-size:calc(14px*var(--us));color:var(--accent);background:var(--accent-soft);text-decoration:none}
+.tgo.on{background:var(--accent);color:var(--on-accent)}
+.tdot{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--accent)}
+.trow.done .tt b{color:var(--muted)}
+.trow[open]{padding-bottom:14px}
 .trow .tasks{margin-bottom:10px}
+.tsum.first{font-size:calc(19px*var(--us));font-weight:700;color:var(--ink)}
+.starters{display:flex;flex-direction:column;margin-bottom:14px}
+.starter{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.starter:first-child{border-top:0}
+.starter .ic{color:var(--muted)}
+.home-side{display:flex;flex-direction:column;gap:18px}
+@media (min-width:1180px){.home-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:20px;align-items:start}.home-grid:not(:has(.home-side>.card:not([hidden]))){grid-template-columns:minmax(0,760px)}}
+@media (max-width:1179px){.home-grid{display:flex;flex-direction:column;gap:18px}}
 .fold{padding:14px 18px}
 .fold>summary,.fold2>summary,.held>summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .fold[open]>summary,.fold2[open]>summary{color:var(--accent);margin-bottom:10px}
@@ -83,105 +94,24 @@ a.btn{text-decoration:none;text-align:center}
 .heat i.on{background:var(--accent)}
 .heat i.now{outline:2px solid var(--gold);outline-offset:-2px}
 .empty{color:var(--muted);font-size:13px}
-/* «حلقاتي» (circles.js) */
-.cc-head{display:flex;gap:8px;align-items:center;justify-content:space-between}
-.cc-list{display:flex;flex-direction:column;gap:8px}
-.cc-m{background:var(--bg);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
-.cc-m.me{outline:1.5px solid var(--accent-soft)}
-.cc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.cc-top b{font-size:15px}
-.cc-st{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
-.cc-st.done{background:var(--accent-soft);color:var(--accent)}.cc-st.mid{background:var(--gold-soft);color:var(--gold)}.cc-st.off{background:var(--veil);color:var(--muted)}
-.cc-info{color:var(--muted);font-size:12px}
-.cc-bk{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px}
-.cc-bk small{color:var(--muted)}
-.cc-bk .bar{grid-column:1/-1;height:6px}
-.cc-acts{display:flex;flex-wrap:wrap;gap:6px}
-.cc-acts .btn{font-size:13px;padding:6px 10px}
-/* a circle: pinned word, challenge, today / points, admin settings */
-details.cc-m>summary{list-style:none;cursor:pointer}details.cc-m>summary::-webkit-details-marker{display:none}
-details.cc-m:not([open]){gap:0}
-.cc-note{background:var(--gold-soft);border-radius:12px;padding:8px 12px}.cc-note small{color:var(--gold);font-weight:700;font-size:12px}.cc-note p{margin:2px 0 0;font-size:15px;line-height:1.8}
-.cc-ch{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:start;border:0;border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,#0B7A55,#0a5a40);color:#fff;font:inherit;cursor:pointer}
-.cc-ch small{opacity:.85;font-size:12px;font-weight:600}.cc-ch b{font-size:17px}.cc-ch span{font-size:13.5px;opacity:.95}
-.cc-seg{display:flex;gap:4px;background:var(--bg);border-radius:12px;padding:4px}
-.cc-seg button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;padding:8px 4px;border-radius:9px;cursor:pointer}
-.cc-seg button.on{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
-.cc-sum{font-size:13px;color:var(--muted);font-weight:600}
-.lb{display:flex;flex-direction:column}
-.lb-r{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}.lb-r.me{background:var(--accent-soft);border-radius:10px}
-.lb-n{width:28px;text-align:center;font-weight:700;color:var(--muted)}.lb-r b{flex:1;font-size:15px}.lb-p{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.cc-fold>summary{cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:600;padding:6px 2px}
-.cc-admin{border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column;gap:8px}.cc-admin[open]>summary{color:var(--accent)}
-.cc-admin textarea,.cc-admin input{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
-.cc-chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.cc-inv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}.cc-inv small{color:var(--muted);font-size:12px}.cc-code{font-family:monospace;font-weight:700;letter-spacing:1px;direction:ltr;unicode-bidi:isolate;color:var(--ink)}.cc-inv .btn{margin-inline-start:auto;font-size:13px;padding:6px 12px;min-height:0}
-.cc-pick{font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
-.cc-mine{display:flex;flex-direction:column;gap:6px;background:var(--accent-soft);border-radius:12px;padding:8px 12px}.cc-mine small{font-weight:600;color:var(--accent)}
-.cc-foot .btn{font-size:13px}
-/* the round: a calm podium and how close the next place is */
-.rc{display:flex;flex-direction:column;gap:10px;background:var(--bg);border-radius:16px;padding:14px}
-.rc-h{color:var(--muted);font-size:12.5px;font-weight:700;text-align:center}
-.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px}
-.pod-c{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--surface);border-radius:14px 14px 8px 8px;padding:10px 6px;box-shadow:var(--shadow)}
-.pod-1{padding-top:18px;padding-bottom:16px;border:1.5px solid var(--gold)}.pod-2{padding-top:12px}.pod-3{padding-top:8px}
-.pod-c.me{outline:2px solid var(--accent);outline-offset:1px}
-.pod-m{font-size:24px;line-height:1}.pod-c b{font-size:14px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.pod-c small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
-.rc-top{display:flex;align-items:center;gap:12px}.rc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.rc-tx b{font-size:14.5px}
-.ring-w{position:relative;width:58px;height:58px;flex:none}.ring-w svg{width:100%;height:100%}.ring-w b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums;color:var(--accent)}
-.ring-bg{fill:none;stroke:var(--line);stroke-width:4}.ring-fg{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;transition:stroke-dasharray .6s ease}
-.avs{display:flex;flex-wrap:wrap;gap:4px}.av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;background:var(--veil);color:var(--muted)}
-.av.on{background:var(--accent-soft);color:var(--accent)}.av.me{box-shadow:0 0 0 1.5px var(--accent)}.av.more{font-size:10px}
-.rc-goal{display:flex;flex-direction:column;gap:5px}.rc-goal small{color:var(--muted);font-size:12.5px;font-weight:600}
-.rc-teams{display:flex;flex-direction:column;gap:6px}.tm{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.tm.me span{color:var(--ink);font-weight:700}.tm b{font-variant-numeric:tabular-nums;color:var(--accent)}
-.rc .bar,.set-s .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.rc .bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .6s ease}
-.lb-gap{text-align:center;color:var(--muted);line-height:1;padding:2px 0}.rc-mine{margin:6px 0 0;font-size:13.5px;font-weight:600}
-.set-h{font-size:13.5px;margin-top:6px}.cc-note .cc-chips{margin:6px 0}.cc-note a.btn{align-self:flex-start;text-decoration:none}
-.rc-empty{margin:0;text-align:center;color:var(--muted);font-size:14px}
-.rc-me{margin:0;text-align:center;font-weight:700;color:var(--accent);font-size:14.5px}
-.cc-hist{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-details.cc-ch{border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,#0B7A55,#0a5a40);color:#fff}
-details.cc-ch>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}details.cc-ch>summary::-webkit-details-marker{display:none}
-details.cc-ch small{opacity:.85;font-size:12px;font-weight:600}details.cc-ch b{font-size:17px}details.cc-ch span{font-size:13.5px}
-details.cc-ch .lb{background:var(--surface);color:var(--ink);border-radius:10px;margin-top:10px;padding:0 6px}
-.cc-today[open]{display:flex;flex-direction:column;gap:8px}
-.cc-adm{border-top:1px dashed var(--line);padding-top:6px;align-items:center}.cc-adm small{color:var(--muted);font-size:12px}.cc-adm .btn{font-size:12.5px;padding:5px 10px;min-height:0}
-.cc-setbtn{align-self:flex-start;font-size:13.5px}
-.set-s{display:flex;flex-direction:column;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.set-m{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.set-m b{flex:1;min-width:90px;font-size:14.5px}.set-m .btn{font-size:12.5px;padding:5px 10px;min-height:0}
-.set-w{display:flex;flex-direction:column;gap:6px}.set-r{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
-.set-r input{width:72px;font:inherit;font-size:15px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.set-s textarea,.set-s input:not([type=number]){font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
-/* the notifications banner at the top (circles.js banner) */
-.pushbar{display:flex;flex-direction:column;gap:8px}
-.pushbar b{font-size:16px}
-.pushbar p{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
-.pushbar .pb-how>summary{cursor:pointer;font-size:13px;color:var(--accent);font-weight:600}.pushbar .pb-how[open] .pb-steps{margin-top:8px}
-.pushbar .pb-steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.6}
-.pushbar .pb-ico{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;font-weight:700}
-.pushbar .pb-note{color:var(--muted);font-size:12.5px}
-.pushbar .pb-note span{font-family:monospace;font-weight:700;color:var(--ink,inherit);direction:ltr;unicode-bidi:isolate}
-.pushbar .cc-acts .btn{font-size:14px;padding:8px 14px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap wide">
   <header>
     <nav class="books" aria-label="المتون"><a href="home.html" data-book="home" aria-current="page">وردي اليوم</a><a href="./" data-book="miyeea">الميئية</a><a href="munajat.html" data-book="munajat">المناجاة</a><a href="shatibiyya.html" data-book="shatibiyya">الشاطبية</a><a href="jazariyya.html" data-book="jazariyya">الجزرية</a><a href="tuhfa.html" data-book="tuhfa">تحفة الأطفال</a><a href="riyad.html" data-book="riyad">رياض الصالحين</a><a href="nawawi.html" data-book="nawawi">الأربعون النووية</a><a href="bayquniyya.html" data-book="bayquniyya">المنظومة البيقونية</a><a href="qudouri.html" data-book="qudouri">القدوري</a><a href="usul.html" data-book="usul">تهذيب مسار الأصول</a><a href="zubad.html" data-book="zubad">صفوة الزبد</a><a href="ajurrumiyya.html" data-book="ajurrumiyya">متن الآجرومية</a><a href="umda.html" data-book="umda">عمدة الأحكام</a><a href="rahabiyya.html" data-book="rahabiyya">الرحبية</a><a href="durra.html" data-book="durra">الدرة المضية</a><a href="alfiyya.html" data-book="alfiyya">ألفية ابن مالك</a><a href="sullam.html" data-book="sullam">السُّلَّم المُنَوْرَق</a><a href="lamiyya.html" data-book="lamiyya">لامية الأفعال</a><a href="qatr.html" data-book="qatr">قطر الندى</a><a href="akhdari.html" data-book="akhdari">متن الأخضري</a><a href="zamzami.html" data-book="zamzami">منظومة الزمزمي</a><a href="kharida.html" data-book="kharida">الخريدة البهية</a><a href="gharami.html" data-book="gharami">غرامي صحيح</a><a href="tahawiyya.html" data-book="tahawiyya">العقيدة الطحاوية</a><a href="jawhara.html" data-book="jawhara">جوهرة التوحيد</a><a href="amali.html" data-book="amali">بدء الأمالي</a><a href="mulha.html" data-book="mulha">ملحة الإعراب</a><a href="waraqat.html" data-book="waraqat">الورقات</a><a href="imriti.html" data-book="imriti">نظم الورقات</a><a href="abushuja.html" data-book="abushuja">متن أبي شجاع</a><a href="nuridah.html" data-book="nuridah">نور الإيضاح</a><a href="bulugh.html" data-book="bulugh">بلوغ المرام</a><a href="qawaid.html" data-book="qawaid">منظومة القواعد الفقهية</a><a href="wardiyya.html" data-book="wardiyya">لامية ابن الوردي</a><a href="tayyiba.html" data-book="tayyiba">طيبة النشر</a><a href="nukhba.html" data-book="nukhba">نخبة الفكر</a><a href="ibnashir.html" data-book="ibnashir">متن ابن عاشر</a><a href="umdafiqh.html" data-book="umdafiqh">عمدة الفقه</a><a href="ashmawiyya.html" data-book="ashmawiyya">متن العشماوية</a><a href="qawaidusul.html" data-book="qawaidusul">قواعد الأصول ومعاقد الفصول</a><a href="akhsar.html" data-book="akhsar">أخصر المختصرات</a><a href="siraji.html" data-book="siraji">السراجية</a><a href="risala.html" data-book="risala">الرسالة</a><a href="zad.html" data-book="zad">زاد المستقنع</a><a href="safina.html" data-book="safina">سفينة النجاة</a><a href="tuhfamuluk.html" data-book="tuhfamuluk">تحفة الملوك</a><a href="kanz.html" data-book="kanz">كنز الدقائق</a><a href="hadramiyya.html" data-book="hadramiyya">المقدمة الحضرمية</a><a href="maraqi.html" data-book="maraqi">مراقي السعود</a><a href="thalatha.html" data-book="thalatha">ثلاثة الأصول وأدلتها</a><a href="qawaidarba.html" data-book="qawaidarba">القواعد الأربع</a><a href="safariniyya.html" data-book="safariniyya">السفارينية</a><a href="iraqi.html" data-book="iraqi">ألفية العراقي</a><a href="tawhid.html" data-book="tawhid">كتاب التوحيد</a><a href="wasitiyya.html" data-book="wasitiyya">العقيدة الواسطية</a><a href="hairiyya.html" data-book="hairiyya">المنظومة الحائية</a><a href="lumaa.html" data-book="lumaa">لمعة الاعتقاد</a><a href="usultafsir.html" data-book="usultafsir">مقدمة في أصول التفسير</a><a href="adab.html" data-book="adab">منظومة الآداب</a><a href="durrabahiyya.html" data-book="durrabahiyya">الدرة البهية</a><a href="qurra.html" data-book="qurra">قرة الأبصار</a><a href="jawharmaknun.html" data-book="jawharmaknun">الجوهر المكنون</a><a href="bina.html" data-book="bina">متن البناء</a><a href="umdasalik.html" data-book="umdasalik">عمدة السالك</a><a href="dalil.html" data-book="dalil">دليل الطالب</a><a href="qahtaniyya.html" data-book="qahtaniyya">نونية القحطاني</a><a href="shudhur.html" data-book="shudhur">شذور الذهب</a><a href="nawaqid.html" data-book="nawaqid">نواقض الإسلام</a><a href="shurut.html" data-book="shurut">شروط الصلاة وأركانها وواجباتها</a><a href="usulsitta.html" data-book="usulsitta">الأصول الستة</a><a href="kashf.html" data-book="kashf">كشف الشبهات</a><a href="usulsunna.html" data-book="usulsunna">أصول السنة</a><a href="sharhsunna.html" data-book="sharhsunna">شرح السنة للمزني</a><a href="aqila.html" data-book="aqila">عقيلة أتراب القصائد</a><a href="rajab.html" data-book="rajab">زوائد ابن رجب</a><a href="lamiyyataymiyya.html" data-book="lamiyyataymiyya">لامية ابن تيمية</a><a href="sullamwusul.html" data-book="sullamwusul">سلم الوصول</a><a href="isaghuji.html" data-book="isaghuji">إيساغوجي</a><a href="miatmaani.html" data-book="miatmaani">مائة المعاني والبيان</a><a href="durarlawami.html" data-book="durarlawami">الدرر اللوامع</a><a href="qawaidirab.html" data-book="qawaidirab">قواعد الإعراب</a><a href="maqsud.html" data-book="maqsud">المقصود</a><a href="amr.html" data-book="amr">معلقة عمرو بن كلثوم</a><a href="antara.html" data-book="antara">معلقة عنترة بن شداد</a><a href="harith.html" data-book="harith">معلقة الحارث بن حلزة</a><a href="imru.html" data-book="imru">معلقة امرئ القيس</a><a href="tarafa.html" data-book="tarafa">معلقة طرفة بن العبد</a><a href="zuhayr.html" data-book="zuhayr">معلقة زهير بن أبي سلمى</a><a href="labid.html" data-book="labid">معلقة لبيد بن ربيعة</a><a href="lamiyyatarab.html" data-book="lamiyyatarab">لامية العرب</a><a href="ilbiri.html" data-book="ilbiri">تائية الإلبيري</a><a href="wasiyyasughra.html" data-book="wasiyyasughra">الوصية الصغرى</a><a href="lamiyyatajam.html" data-book="lamiyyatajam">لامية العجم</a><a href="bustiyya.html" data-book="bustiyya">نونية البستي</a><a href="rundiyya.html" data-book="rundiyya">رثاء الأندلس</a><a href="zuhdabulatahiya.html" data-book="zuhdabulatahiya">زهدية أبي العتاهية</a><a href="mutanabbihikam.html" data-book="mutanabbihikam">على قدر أهل العزم</a><a href="shafiidiwan.html" data-book="shafiidiwan">مختارات من شعر الشافعي</a><a href="bidaya.html" data-book="bidaya">بداية الهداية</a><a href="banatsuad.html" data-book="banatsuad">بانت سعاد</a><a href="ayyuhalwalad.html" data-book="ayyuhalwalad">أيها الولد</a><a href="mustarshidin.html" data-book="mustarshidin">رسالة المسترشدين</a><a href="ibnabb.html" data-book="ibnabb">نظم الآجرومية لابن أبّ</a><a href="samawal.html" data-book="samawal">لامية السموأل</a><a href="ammuriyya.html" data-book="ammuriyya">فتح عمورية</a><a href="abufiras.html" data-book="abufiras">أراك عصي الدمع</a><a href="malikrayb.html" data-book="malikrayb">يائية مالك بن الريب</a><a href="munfarija.html" data-book="munfarija">المنفرجة</a><a href="waharraqalbah.html" data-book="waharraqalbah">وا حر قلباه</a><a href="madaih.html" data-book="madaih">مختارات المدائح النبوية</a><a href="khaqaniyya.html" data-book="khaqaniyya">رائية الخاقاني</a><a href="sakhawiyya.html" data-book="sakhawiyya">نونية السخاوي</a><a href="kalwadhaniyya.html" data-book="kalwadhaniyya">دالية الكلوذاني</a><a href="mimiyya.html" data-book="mimiyya">ميمية ابن القيم</a><a href="farazdaq.html" data-book="farazdaq">ميمية الفرزدق</a><a href="maarri.html" data-book="maarri">دالية المعري</a><a href="ibnzurayq.html" data-book="ibnzurayq">عينية ابن زريق</a><a href="abudhuayb.html" data-book="abudhuayb">عينية أبي ذؤيب</a><a href="khansa.html" data-book="khansa">رائية الخنساء</a><a href="thana.html" data-book="thana">الثناء على الله</a><a href="maqsura.html" data-book="maqsura">مقصورة ابن دريد</a><a href="muthallath.html" data-book="muthallath">نظم مثلث قطرب</a><a href="sayrsaadi.html" data-book="sayrsaadi">السير إلى الله والدار الآخرة</a><a href="taiyyaqadar.html" data-book="taiyyaqadar">تائية ابن تيمية في القدر</a><a href="hamasa.html" data-book="hamasa">العزة والحماسة</a><a href="lughatuna.html" data-book="lughatuna">اللغة العربية تنعى حظها</a><a href="muallim.html" data-book="muallim">قم للمعلم</a><a href="likullimri.html" data-book="likullimri">دالية المتنبي</a><a href="kalim.html" data-book="kalim">الكلم الطيب</a><a href="shabrawi.html" data-book="shabrawi">منظومة الشبراوي</a><a href="awam.html" data-book="awam">عقيدة العوام</a><a href="tajrid.html" data-book="tajrid">مختصر البخاري</a><a href="mundhiri.html" data-book="mundhiri">مختصر مسلم</a><a href="lulu.html" data-book="lulu">اللؤلؤ والمرجان</a><a href="muharrar.html" data-book="muharrar">المحرر في الحديث</a><a href="jamsahihayn.html" data-book="jamsahihayn">الجمع بين الصحيحين</a><a href="nabigha.html" data-book="nabigha">معلقة النابغة</a><a href="abid.html" data-book="abid">معلقة عبيد</a><a href="laqit.html" data-book="laqit">عينية لقيط</a><a href="afwah.html" data-book="afwah">دالية الأفوه</a><a href="quss.html" data-book="quss">أبيات قس</a><a href="urwa.html" data-book="urwa">مختارات عروة</a><a href="shabbi.html" data-book="shabbi">إرادة الحياة</a><a href="umariyya.html" data-book="umariyya">العمرية</a><a href="barada.html" data-book="barada">نكبة دمشق</a><a href="tihami.html" data-book="tihami">رثاء التهامي</a><a href="ibnrumi.html" data-book="ibnrumi">رثاء ابن الرومي</a><a href="humma.html" data-book="humma">حمى المتنبي</a><a href="nazimatuzzahr.html" data-book="nazimatuzzahr">ناظمة الزهر</a><a href="alfiyyasira.html" data-book="alfiyyasira">ألفية السيرة</a><a href="tuhfatullab.html" data-book="tuhfatullab">تحفة الطلاب</a><a href="khazrajiyya.html" data-book="khazrajiyya">الخزرجية</a><a href="alfiyyasuyuti.html" data-book="alfiyyasuyuti">ألفية السيوطي</a><a href="kawkab.html" data-book="kawkab">الكوكب الساطع</a><a href="sanusiyya.html" data-book="sanusiyya">أم البراهين</a><a href="mutammima.html" data-book="mutammima">متممة الآجرومية</a></nav>
     <h1>وردي اليوم</h1>
     <p id="dayLbl"></p>
   </header>
 
-  <section class="card pushbar" id="pushBar" hidden></section>
+  <div class="home-grid">
   <section class="card today">
     <div class="thead" id="todayHead"><div class="tsum" id="todaySum"></div></div>
+    <div class="bar" id="todayBar" hidden><i></i></div>
     <div id="todayList"></div>
   </section>
-
+  <div class="home-side">
   <section class="card" id="circleCard" hidden></section>
-
   <section class="card" id="statCard" hidden>
     <div class="tiles" id="tiles"></div>
     <details class="fold2"><summary>تقدّمك بالتفصيل</summary>
@@ -191,8 +121,12 @@ details.cc-ch .lb{background:var(--surface);color:var(--ink);border-radius:10px;
       <p class="note" style="margin:0">كل مربع يوم، والأخضر يوم حفظت أو راجعت فيه. الأرقام من تقدمك على هالجهاز.</p>
     </details>
   </section>
+  <section class="card pushbar" id="pushBar" hidden></section>
+  </div>
+  </div>
 </div>
 <script src="data/index.js"></script>
+<script src="progress.js"></script>
 <script src="circles.js"></script>
 <script src="home.js"></script>
 </body>
