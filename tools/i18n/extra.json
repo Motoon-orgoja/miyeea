@@ -710,5 +710,12 @@
 "كل بيت بتحفظه خطوة بالطريق":{"fus":"كل بيت تحفظه خطوة في الطريق","en":"Every verse you memorise is a step on the road"},
 "خلصت قراءة":{"fus":"أتممت القراءة","en":"Read it"},
 "كل الأوسمة":{"fus":"كل الأوسمة","en":"All badges"},
-"اعرض أقل":{"fus":"اعرض أقل","en":"Show less"}
+"اعرض أقل":{"fus":"اعرض أقل","en":"Show less"},
+"وقفت؟ اضغط «تلميح» وبطلعلك الكلمة الجاية.":{"fus":"توقفت؟ اضغط «تلميح» لتظهر لك الكلمة التالية.","en":"Stuck? Tap Hint to see the next word."},
+"مكان":{"fus":"مكان","en":"in place of"},
+"إذا قلتها صح فالغلط من المايك.":{"fus":"إن كنت قلتها صحيحة فالخطأ من اللاقط.","en":"If you said it right, the microphone misheard."},
+"كلمات":{"fus":"كلمات","en":"words"},
+"كلمة وحدة":{"fus":"كلمة واحدة","en":"one word"},
+"كلمتين":{"fus":"كلمتان","en":"two words"},
+"طلعت بلون مختلف. سمّع مرة ثانية من «من جديد».":{"fus":"ظهرت بلون مختلف. سمّع مرة أخرى من «من جديد».","en":"shown in a different color. Recite again from “Start over”."}
 }

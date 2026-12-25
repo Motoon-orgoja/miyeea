@@ -5,7 +5,7 @@
 //                               reading length (tafsir.js); -1 where a tafsir explains the ayah with the one before
 //   data/tafsir/<k>/<s>.json    one tafsir of sura s, one string per ayah: plain paragraphs (\n\n), Quran quoted as ﴿…﴾;
 //                               "" where the tafsir explains this ayah together with an earlier one (quran.com groups them)
-// usage: node tools/build-tafsir.js
+// usage: node tools/build-tafsir.js [book keys to rebuild; all when none]
 const fs = require('fs'), path = require('path'), https = require('https');
 const root = path.join(__dirname, '..'), R = path.join(__dirname, 'texts/raw/tafsir');
 // id: a quran.com tafsir id, 'jalalayn' (api.quran-tafseer.com), 'app-<slug>' (tafsir.app, tools/tafsir-fetch-app.js)
@@ -39,15 +39,23 @@ const TAFASIR = [
   { k: 'baghawi', id: 94, g: L, t: 'تفسير البغوي', by: 'الحسين بن مسعود البغوي (ت ٥١٦هـ)' },
   { k: 'ibnkathir', id: 14, g: L, t: 'تفسير ابن كثير', by: 'إسماعيل بن كثير (ت ٧٧٤هـ)' },
   { k: 'zad', id: 'app-zad-almaseer', g: L, t: 'زاد المسير', by: 'ابن الجوزي (ت ٥٩٧هـ)' },
+  { k: 'samaani', id: 'qp-134', g: L, t: 'تفسير السمعاني', by: 'أبو المظفر السمعاني (ت ٤٨٩هـ) · بدون سورة الكهف' },
+  { k: 'mawardi', id: 'qp-542', g: L, t: 'النكت والعيون', by: 'أبو الحسن الماوردي (ت ٤٥٠هـ)' },
+  { k: 'ibnatiyah', id: 'app-ibn-atiyah', g: L, t: 'المحرر الوجيز', by: 'ابن عطية الأندلسي (ت ٥٤٢هـ)' },
+  { k: 'abusuud', id: 'qp-37', heads: 1, g: L, t: 'إرشاد العقل السليم (تفسير أبي السعود)', by: 'أبو السعود العمادي (ت ٩٨٢هـ)' },
   { k: 'qurtubi', id: 'app-qurtubi', g: L, t: 'تفسير القرطبي', by: 'محمد بن أحمد القرطبي (ت ٦٧١هـ)' },
   { k: 'fathqadeer', id: 'app-fath-alqadeer', g: L, t: 'فتح القدير', by: 'محمد بن علي الشوكاني (ت ١٢٥٠هـ)' },
   { k: 'tabari', id: 15, g: L, t: 'تفسير الطبري', by: 'محمد بن جرير الطبري (ت ٣١٠هـ)' },
   { k: 'wahidiasbab', id: 'qp-asbab-book-2919', g: AS, sp: 1, t: 'أسباب النزول للواحدي', by: 'علي بن أحمد الواحدي (ت ٤٦٨هـ)' },
   { k: 'muharrar', id: 'qp-asbab-book-460', g: AS, sp: 1, t: 'المحرر في أسباب نزول القرآن', by: 'خالد بن سليمان المزيني · من خلال الكتب التسعة' },
   { k: 'ibnabihatim', id: 'app-ibn-abi-hatim', g: MA, sp: 1, t: 'تفسير ابن أبي حاتم', by: 'ابن أبي حاتم الرازي (ت ٣٢٧هـ) · ما وصل منه' },
+  { k: 'durrmanthur', id: 'app-aldur-almanthoor', g: MA, sp: 1, t: 'الدر المنثور', by: 'جلال الدين السيوطي (ت ٩١١هـ)' },
+  { k: 'mujahid', id: 'qp-269', g: MA, sp: 1, t: 'تفسير مجاهد', by: 'مجاهد بن جبر (ت ١٠٤هـ)' },
+  { k: 'yahyasallam', id: 'qp-27766', g: MA, sp: 1, t: 'تفسير يحيى بن سلام', by: 'يحيى بن سلام (ت ٢٠٠هـ) · ما وصل منه' },
   { k: 'siraj', id: 'app-siraaj-ghareeb', g: GH, sp: 1, t: 'السراج في بيان غريب القرآن', by: 'محمد بن عبد العزيز الخضيري' },
   { k: 'muyassargharib', id: 'app-almuyassar-ghareeb', g: GH, sp: 1, t: 'الميسر في غريب القرآن', by: 'مركز الدراسات القرآنية · مجمع الملك فهد' },
   { k: 'ibnqutayba', id: 'app-ghareeb-ibn-qutaybah', g: GH, sp: 1, t: 'تفسير غريب القرآن لابن قتيبة', by: 'عبد الله بن مسلم بن قتيبة (ت ٢٧٦هـ)' },
+  { k: 'sijistani', id: 'qp-27760', g: GH, sp: 1, t: 'نزهة القلوب في غريب القرآن', by: 'أبو بكر السجستاني (ت ٣٣٠هـ)' },
   { k: 'farraa', id: 'app-farraa', g: GH, sp: 1, t: 'معاني القرآن للفراء', by: 'يحيى بن زياد الفراء (ت ٢٠٧هـ)' },
   { k: 'zajjaj', id: 'app-zajjaj', g: GH, sp: 1, t: 'معاني القرآن وإعرابه للزجاج', by: 'أبو إسحاق الزجاج (ت ٣١١هـ)' },
   { k: 'mujtaba', id: 'qp-e3rab-book-180', g: IR, sp: 1, t: 'المجتبى من مشكل إعراب القرآن', by: 'أحمد بن محمد الخراط' },
@@ -64,6 +72,11 @@ const TAFASIR = [
 ];
 // tafsir.app text: plain lines; drop the edition's page marks (p-٦٩٣) and the editors' notes [[…]]
 const cleanApp = t => !t ? '' : t.replace(/\[\[[\s\S]*?\]\]/g, '').replace(/\(p-[٠-٩0-9]+\)/g, '').split(/\n+/).map(p => p.replace(/[ \t\r]+/g, ' ').trim()).filter(Boolean).join('\n\n');
+// the printed page heads left inside a Quranpedia dump («البقرة (٧٧)», «مريم ٨ ٩ …»): the sentence goes on across them
+const SN = '(?:سورة )?(?:الفاتحة|البقرة|آل عمران|النساء|المائدة|الأنعام|الأعراف|الأنفال|التوبة|براءة|يونس|هود|يوسف|الرعد|إبراهيم|ابراهيم|الحجر|النحل|الإسراء|الكهف|مريم|طه|الأنبياء|الحج|المؤمنون|النور|الفرقان|الشعراء|النمل|القصص|العنكبوت|الروم|لقمان|السجدة|الأحزاب|الاحزاب|سبأ|فاطر|يس|الصافات|ص|الزمر|غافر|فصلت|الشورى|الزخرف|الدخان|الجاثية|الأحقاف|محمد|الفتح|الحجرات|ق|الذاريات|الطور|النجم|القمر|الرحمن|الواقعة|الحديد|المجادلة|الحشر|الممتحنة|الصف|الجمعة|المنافقون|المنافقين|التغابن|الطلاق|التحريم|الملك|القلم|الحاقة|المعارج|نوح|الجن|المزمل|المدثر|القيامة|الإنسان|المرسلات|النبأ|النازعات|عبس|التكوير|الانفطار|المطففين|الانشقاق|البروج|الطارق|الأعلى|الغاشية|الفجر|البلد|الشمس|الليل|الضحى|الشرح|التين|العلق|القدر|البينة|الزلزلة|العاديات|القارعة|التكاثر|العصر|الهمزة|الفيل|قريش|الماعون|الكوثر|الكافرون|النصر|المسد|الإخلاص|الفلق|الناس|سبإ|انحل|الإنيباء|الإنبياء)';
+const HEAD = new RegExp('(^|\\n+)(?:[}{\\s٠-٩]*' + SN + '\\s*(?:من )?(?:الآيات|آيات|الآية|آية|آيه|اية)?\\s*[(\\[]?\\s*[٠-٩]+(?:[\\s()–-]*(?:إلى آية )?[٠-٩]+)*\\s*[)\\]]?'
+  + '|[٠-٩]+\\s*-\\s*(?:[٠-٩]+\\s*)*' + SN + '(?=\\s|$)|[}{\\s٠-٩-]+(?=\\n|$))', 'g');
+const noHeads = t => t.replace(HEAD, (m, a) => a ? ' ' : '').trim();
 const get = url => new Promise((ok, no) => https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0 (motoon app build)' } }, r => {
   let s = ''; r.setEncoding('utf8'); r.on('data', d => s += d); r.on('end', () => ok(s)) }).on('error', no));
 const num = s => +String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -87,9 +100,13 @@ function clean(h) {
   const qd = path.join(root, 'data/quran'); fs.mkdirSync(qd, { recursive: true });
   for (const c of CH) fs.writeFileSync(path.join(qd, c.id + '.json'), JSON.stringify(Q.filter(v => +v.verse_key.split(':')[0] === c.id).map(v => v.text_uthmani.trim())));
   fs.writeFileSync(path.join(qd, 'w.json'), JSON.stringify(Q.map(v => words(v.text_uthmani))));
+  // named books only: the others keep the files and the size they have
+  const only = process.argv.slice(2), had = {};
+  if (only.length) JSON.parse(fs.readFileSync(path.join(qd, 'index.js'), 'utf8').replace(/^[\s\S]*?window\.QURAN=/, '').replace(/;\s*$/, '')).tafasir.forEach(t => had[t.k] = t.size);
   const ready = [];
   for (const T of TAFASIR) {
     const src = path.join(R, String(T.id)); if (!fs.existsSync(src) || fs.readdirSync(src).length < 114) { console.log('skip', T.k, '(not downloaded)'); continue }
+    if (only.length && !only.includes(T.k) && had[T.k]) { ready.push({ k: T.k, t: T.t, by: T.by, g: T.g, ...(T.sp ? { sp: 1 } : {}), size: had[T.k] }); continue }
     const od = path.join(root, 'data/tafsir', T.k); fs.mkdirSync(od, { recursive: true }); let size = 0; const W = [];
     for (const c of CH) {
       let out;
@@ -101,6 +118,7 @@ function clean(h) {
         for (const t of JSON.parse(fs.readFileSync(path.join(src, c.id + '.json'), 'utf8')).tafsirs) out[+t.verse_key.split(':')[1] - 1] = clean(t.text) }
       // a book that repeats a passage's text under each of its ayat: keep it once, on the first (the page shows it for the rest)
       // a specialized entry headed by its range («[البقرة: 183 - 184]», «[١-٢]») covers the ayat after it too
+      if (T.heads) out = out.map(noHeads);
       if (T.sp) out.forEach((t, i) => { const m = t && /\[(?:[^\]:]{2,20}:\s*)?([0-9٠-٩]+)\s*[-–]\s*([0-9٠-٩]+)\]/.exec(t.slice(0, 800)); if (!m) return;
         const a = num(m[1]), b = num(m[2]); if (a !== i + 1 || b <= a || b - a > 20) return; for (let k = i + 1; k < Math.min(b, out.length); k++) if (!out[k]) out[k] = t });
       if (T.sp) out = out.map((t, i) => !t ? null : i && out[i - 1] === t ? '' : t);

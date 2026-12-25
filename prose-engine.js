@@ -528,16 +528,23 @@ const VS={on:false,rec:null,finals:[],prev:[],lang:localStorage.getItem('ui_asrL
 const vWords=()=>voiceHost?[...voiceHost.querySelectorAll('.w')].filter(w=>VOICE.norm(w.textContent)):[];
 const vExp=()=>vWords().map(w=>({n:w.textContent}));
 let lastRes={st:[],p:0};
+// silent for a while in the middle: offer the hint instead of leaving the reader stuck
+let stallT=0, stallP=-1;
+function stall(p,n){if(VS.on&&p===stallP)return; stallP=VS.on?p:-1; clearTimeout(stallT); if(!VS.on)return; if(p>VS.start&&$('vMsg').textContent===STALL)vMsg('');
+  if(p>VS.start&&p<n)stallT=setTimeout(()=>{if(VS.on&&!$('vMsg').textContent)vMsg(STALL)},8000)}
+const STALL='وقفت؟ اضغط «تلميح» وبطلعلك الكلمة الجاية.';
 function vUpdate(){
   const ws=vWords(); if(!ws.length)return;
-  const raw=(VS.finals.join(' ')+' '+VS.interim).trim();
+  // each entry of finals is one recognizer session; the break between two tells the matcher where words may have been lost
+  const heard=VS.finals.join(' '+VOICE.BREAK+' ')+' '+VS.interim, raw=heard.replace(new RegExp(VOICE.BREAK,'g'),' ').trim();
   // in «سجّل واسمع» the reader's own marks stand in for the matching
-  const r=VS.forced?{st:VS.forced.slice(),p:VS.forced.length}:VOICE.align(raw.split(/\s+/).filter(Boolean),vExp(),VS.hints,VS.start); lastRes=r;
+  const r=VS.forced?{st:VS.forced.slice(),p:VS.forced.length}:VOICE.align(heard.split(/\s+/).filter(Boolean),vExp(),VS.hints,VS.start); lastRes=r;
   ws.forEach((w,i)=>{w.classList.toggle('said',r.st[i]>0);w.classList.toggle('pre',r.st[i]===4);w.classList.toggle('miss',r.st[i]===2);w.classList.toggle('hinted',r.st[i]===3);w.classList.toggle('cursor',VS.on&&i===r.p);w.classList.toggle('hk',!VS.on&&!!VS.hk&&VS.hk.has(i))});
   const said=r.st.filter(x=>x>0).length, bad=r.st.filter(x=>x===2).length;
   $('vCount').textContent=`${ar(r.st.filter(x=>x>0&&x<4).length)} / ${ar(ws.length-VS.start)} كلمة`+(bad?` · فاتك ${ar(bad)}`:'');
   $('vHeard').textContent=VS.self?'':raw?('سمعت: '+raw.split(/\s+/).slice(-5).join(' ')):(VS.on?'بسمعك… ابدأ القراءة':'');
   const cur=ws[r.p]; if(VS.on&&cur&&cur.getBoundingClientRect().bottom>innerHeight-170)cur.scrollIntoView({block:'center',behavior:'smooth'});
+  stall(r.p,ws.length);
   if(VS.on&&r.p>=ws.length)vStop(false);
 }
 const vMsg=s=>$('vMsg').textContent=s||'';
@@ -562,7 +569,7 @@ function vRecStart(){
     // When the recognizer offers alternatives, keep the one that carries the recitation furthest
     const exp=vExp(), base=VS.prev.join(' ').split(/\s+/).filter(Boolean), parts=[];let fin='',it='';
     for(let i=0;i<e.results.length;i++){const x=e.results[i],alts=[];for(let k=0;k<x.length;k++){const a=x[k].transcript.trim();if(a)alts.push(a)}if(!alts.length)continue;
-      const t=alts.length>1?VOICE.best(base.concat(parts.map(p=>p.t).join(' ').split(/\s+/).filter(Boolean)),alts,exp,VS.hints):alts[0];
+      const t=alts.length>1?VOICE.best(base.concat(parts.map(p=>p.t).join(' ').split(/\s+/).filter(Boolean)),alts,exp,VS.hints,VS.start):alts[0];
       const last=parts[parts.length-1];
       if(last&&(t.startsWith(last.t)||last.t.startsWith(t)))parts[parts.length-1]={t:t.length>=last.t.length?t:last.t,f:x.isFinal||last.f};
       else parts.push({t,f:x.isFinal})}
@@ -591,7 +598,8 @@ function vStop(silent){
   const said=r.st.filter(x=>x===1).length; if(!said)return;
   const badW=[]; r.st.forEach((s,i)=>{if((s===2||s===3)&&ws[i]){const u=ws[i].closest('.unit');badW.push(u.dataset.id+':'+[...u.querySelectorAll('.w')].indexOf(ws[i]))}});
 
-  vMsg(badW.length?`فاتك ${ar(badW.length)} ${badW.length<=10?'كلمات':'كلمة'}، طلعت بلون مختلف. سمّع مرة ثانية من «من جديد».`:r.p>=ws.length?'ما شاء الله، سمّعته كامل بدون غلط 🤍':`وقفت عند الكلمة ${ar(r.p+1)} من ${ar(ws.length)}، بدون أغلاط لحد هون.`);
+  vMsg(badW.length?`فاتك ${badW.length===1?'كلمة وحدة':badW.length===2?'كلمتين':ar(badW.length)+(badW.length<=10?' كلمات':' كلمة')}، طلعت بلون مختلف. سمّع مرة ثانية من «من جديد».`:r.p>=ws.length?'ما شاء الله، سمّعته كامل بدون غلط 🤍':`وقفت عند الكلمة ${ar(r.p+1)} من ${ar(ws.length)}، بدون أغلاط لحد هون.`);
+  const sn=VOICE.heardNote(r,vExp()); if(sn)vMsg($('vMsg').textContent+' · '+sn);
   const hn=VOICE.harakNote(VS,vExp()); if(hn){vMsg($('vMsg').textContent+' · '+hn);vUpdate()}
 }
 // «سجّل واسمع» records first and lets the reader mark their own slips; the default listens live

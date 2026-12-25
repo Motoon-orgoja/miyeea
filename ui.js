@@ -174,6 +174,9 @@ const BOOKS=[
   {key:'kawkab',c:'أصول الفقه',lsk:'mutoon_kawkab_v1',url:'kawkab.html',t:'الكوكب الساطع',d:'أصول الفقه · ١٤٨٠ بيتًا'},
   {key:'sanusiyya',c:'العقيدة',lsk:'mutoon_sanusiyya_v1',url:'sanusiyya.html',t:'أم البراهين',d:'العقيدة الصغرى: ما يجب لله تعالى وما يستحيل وما يجوز، وبراهينها، والرسل، ومعنى كلمتي الشهادة · ٧ أقسام'},
   {key:'mutammima',c:'النحو',lsk:'mutoon_mutammima_v1',url:'mutammima.html',t:'متممة الآجرومية',d:'متمّمة لمسائل الآجرومية · ٢٩ بابًا'},
+  {key:'shamail',c:'الحديث',lsk:'mutoon_shamail_v1',url:'shamail.html',t:'الشمائل المحمدية',d:'صفة النبي ﷺ وأخلاقه · ٣٩٨ حديثًا في ٥٧ بابًا'},
+  {key:'qudsi40',c:'الحديث',lsk:'mutoon_qudsi40_v1',url:'qudsi40.html',t:'الأربعون القدسية',d:'٤٠ حديثًا قدسيًّا'},
+  {key:'hisn',c:'الحديث',lsk:'mutoon_hisn_v1',url:'hisn.html',t:'حصن المسلم',d:'أذكار اليوم والليلة · ١٣٢ بابًا'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
 const MADHAHIB=[['حنفي',['qudouri','tuhfatullab','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
