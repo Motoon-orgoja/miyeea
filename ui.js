@@ -191,6 +191,8 @@ const BOOKS=[
   {key:'fadailquran',c:'الحديث',lsk:'mutoon_fadailquran_v1',url:'fadailquran.html',t:'فضائل القرآن للدارمي',d:'فضل القرآن وسوره · ١٩٨ حديثًا وأثرًا في ٣٥ بابًا'},
   {key:'raqaq',c:'الحديث',lsk:'mutoon_raqaq_v1',url:'raqaq.html',t:'الرقاق للدارمي',d:'رقائق وصفة الجنة والنار · ١٤٤ حديثًا في ١٢٢ بابًا'},
   {key:'istidhan',c:'الحديث',lsk:'mutoon_istidhan_v1',url:'istidhan.html',t:'الاستئذان للدارمي',d:'آداب السلام والمجالس والسفر والنوم · ٧٧ حديثًا في ٦٩ بابًا'},
+  {key:'atima',c:'الحديث',lsk:'mutoon_atima_v1',url:'atima.html',t:'الأطعمة للدارمي',d:'آداب الطعام والضيافة · ٦٥ حديثًا في ٤٢ بابًا'},
+  {key:'ruya',c:'الحديث',lsk:'mutoon_ruya_v1',url:'ruya.html',t:'الرؤيا للدارمي',d:'الرؤيا الصالحة وآدابها · ٢٨ حديثًا في ١٣ بابًا'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
 const MADHAHIB=[['حنفي',['qudouri','tuhfatullab','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],

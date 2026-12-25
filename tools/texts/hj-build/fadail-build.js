@@ -2,10 +2,10 @@
 // node hj-build/fadail-build.js  → fadailquran.json
 const fs=require('fs');const {bare}=require('./lib.js'),D=__dirname+'/../raw/hj/';
 // a second argument picks another book of the Sunan: key, pages file, sunnah.com chapter
-const [KEY,PAGES,CH,BOOK]={raqaq:['raqaq','raqaq',20,'كتاب الرقاق'],istidhan:['istidhan','istidhan',19,'كتاب الاستئذان']}[process.argv[2]]||['fadailquran','pages',23,'كتاب فضائل القرآن'];
+const [KEY,PAGES,CH,BOOK]={atima:['atima','atima',8,'كتاب الأطعمة'],ruya:['ruya','ruya',10,'كتاب الرؤيا'],raqaq:['raqaq','raqaq',20,'كتاب الرقاق'],istidhan:['istidhan','istidhan',19,'كتاب الاستئذان']}[process.argv[2]]||['fadailquran','pages',23,'كتاب فضائل القرآن'];
 const P=JSON.parse(fs.readFileSync(D+'darimi/'+PAGES+'.json'));
 const N=s=>+s.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));const F=fs.existsSync(__dirname+'/fadail-fix.js')?require('./fadail-fix.js'):{};
-const clean=s=>s.replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ').replace(/⦗[^⦘]*⦘/g,' ').replace(/\[[^\]:]*:\s*[٠-٩\s،-]+\]/g,' ').replace(/\{\s*/g,'﴿').replace(/\s*\}/g,'﴾').replace(/\s+/g,' ').replace(/\s+([،.؛:؟!»])/g,'$1').replace(/([:،])\s*"\s*/g,'$1 ').replace(/\s*"\s*/g,' ').trim();
+const clean=s=>s.replace(/([َ-ِْ])\1/g,'$1').replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ').replace(/⦗[^⦘]*⦘/g,' ').replace(/\[[^\]:]*:\s*[٠-٩\s،-]+\]/g,' ').replace(/\{\s*/g,'﴿').replace(/\s*\}/g,'﴾').replace(/\s+/g,' ').replace(/\s+([،.؛:؟!»])/g,'$1').replace(/([:،])\s*"\s*/g,'$1 ').replace(/\s*"\s*/g,' ').trim();
 const chapters=[];let cur=null,h=null;
 for(const p of Object.keys(P).map(Number).sort((a,b)=>a-b)){for(const par of P[p].h.match(/<p>[\s\S]*?<\/p>/g)||[]){
   if(/تعليق المحقق/.test(par)){const t=clean(par).replace('[تعليق المحقق]','').trim();if(h)h.takh=(h.takh?h.takh+' ':'')+t;continue}
@@ -15,6 +15,8 @@ for(const p of Object.keys(P).map(Number).sort((a,b)=>a-b)){for(const par of P[p
   if(m){h={n:N(m[1])};let raw=par.replace(/<a [\s\S]*$/,'');const i=raw.search(/<span class="c[12]">/);
     h.rawi=i<0?'':clean(raw.slice(0,i)).replace(/^[٠-٩]+\s*-\s*/,'');h.matn=i<0?t.slice(m[0].length):clean(raw.slice(i));cur.hadiths.push(h)}
   else if(h){if(/^[ء-ي]/.test(t))h.matn+=' '+t;console.log('MORE',p,t.slice(0,140))}else console.log('??',p,t.slice(0,100))}}
+// entries that are a chain alone, repeating the one before them
+for(const c of chapters){c.title=c.title.replace(/\s+/g,' ').trim();c.hadiths=c.hadiths.filter(x=>!(F.DROP||[]).includes(x.n))}
 let all=chapters.flatMap(c=>c.hadiths);
 for(const x of all){x.matn=x.matn.replace(/^«([^«»]*)»\.?$/,'$1').trim();for(const [a,b] of F[x.n]||[]){for(const k of ['rawi','matn','takh'])if(x[k]&&x[k].includes(a)){x[k]=x[k].replace(a,b);break}}}
 for(const x of all){for(const k of ['rawi','matn'])x[k]=x[k].replace(/مُحَمَّد:/g,'مُحَمَّدٍ:').replace(/\s+([،.؛:؟!»])/g,'$1');if(!x.rawi){const m=x.matn.match(/^(.*?،)\s*((?:فَذَكَرَ )?(?:مِثْلَهُ|مِثْلَ ذَلِكَ|بِمِثْلِ|بِنَحْوِهِ).*)$/);if(m){x.rawi=m[1];x.matn=m[2]}}}
