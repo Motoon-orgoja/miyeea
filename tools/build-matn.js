@@ -17,8 +17,13 @@ if (fs.existsSync(T(key + '.txt'))) {
 } else {
   kind = 'prose';
   const J = JSON.parse(fs.readFileSync(T(key + '.json'), 'utf8').replace(/^﻿/, ''));
+  const SOFT = /^(ف?َ?قَالَ|ف?َ?قَالَتْ|ف?َ?قَالُوا|ف?َ?قُلْتُ|ثُمَّ|فَإِنْ|وَإِنْ|فَإِذَا|وَإِذَا|فَلَمَّا|وَلَمَّا|وَلَوْ|فَخَرَجَ|فَجَاءَ|وَكَانَ|فَكَانَ|وَمَنْ|وَمَا|أَوْ|إِلَّا|إِلاَّ|وَلاَ|وَذَلِكَ|لأَنَّ|حَتَّى)$/;
   function chunks(text, size) {
-    const parts = text.match(/[^.،؛:؟!]+[.،؛:؟!]*\s*/g) || [text], out = [];
+    let parts = text.match(/[^.،؛:؟!]+[.،؛:؟!]*\s*/g) || [text]; const out = [];
+    // meta "soft": a source with hardly any punctuation; a long stretch may also be cut before a new speech or step
+    if (M.soft) parts = parts.flatMap(p => { if (words(p) <= size) return [p]; const r = []; let c = '', n = 0;
+      for (const w of p.trim().split(/\s+/)) { if (n >= 16 && SOFT.test(w)) { r.push(c); c = ''; n = 0 } c += w + ' '; n++ }
+      if (n < 8 && r.length) r[r.length - 1] += c; else r.push(c); return r });
     let cur = '';
     for (const p of parts) { if (cur && words(cur) + words(p) > size) { out.push(cur.trim()); cur = '' } cur += p }
     if (cur.trim()) out.push(cur.trim());
