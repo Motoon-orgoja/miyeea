@@ -186,6 +186,8 @@ const BOOKS=[
   {key:'zaynabiyya',c:'الشعر العربي',lsk:'mutoon_zaynabiyya_v1',url:'zaynabiyya.html',t:'القصيدة الزينبية',d:'الشعر العربي · ٦٥ بيتًا'},
   {key:'asha',c:'الشعر العربي',lsk:'mutoon_asha_v1',url:'asha.html',t:'معلقة الأعشى',d:'الشعر العربي · ٦٣ بيتًا'},
   {key:'muwatta',c:'الحديث',lsk:'mutoon_muwatta_v1',url:'muwatta.html',t:'موطأ الإمام مالك',d:'أحاديث وآثار بأسانيدها في ٦١ كتابًا · ١٨٥٤ حديثًا وأثرًا'},
+  {key:'saqt',c:'الشعر العربي',lsk:'mutoon_saqt_v1',url:'saqt.html',t:'لامية المعري',d:'الشعر العربي · ٤١ بيتًا'},
+  {key:'muthaqqib',c:'الشعر العربي',lsk:'mutoon_muthaqqib_v1',url:'muthaqqib.html',t:'نونية المثقب العبدي',d:'الشعر العربي · ٤٢ بيتًا'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
 const MADHAHIB=[['حنفي',['qudouri','tuhfatullab','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
