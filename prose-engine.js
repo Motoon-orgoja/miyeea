@@ -628,6 +628,7 @@ $('setup').insertAdjacentHTML('afterend',`<section id="oldMem" class="card" hidd
   </section>`);
 $('setupBtn').insertAdjacentHTML('afterend','<button class="btn" id="oldBtn">📚 محفوظي القديم</button>');
 $('oldBtn').addEventListener('click',()=>openOld(false));
+if($('aboutText')&&BOOK.note){$('aboutText').textContent='عن النص: '+BOOK.note;$('aboutText').hidden=false}
 document.querySelector('#welcome ol').insertAdjacentHTML('beforeend','<li><b>محفوظك القديم:</b> إذا حافظ أبواب من قبل، من زر «📚 محفوظي القديم» تحت بتعلّمها، وبتنضاف لمراجعة الأبواب على طول.</li>');
 $('oldApply').addEventListener('click',applyOld);
 $('oldSkip').addEventListener('click',()=>showScreen('main'));

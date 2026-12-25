@@ -176,7 +176,9 @@ const BOOKS=[
   {key:'mutammima',c:'النحو',lsk:'mutoon_mutammima_v1',url:'mutammima.html',t:'متممة الآجرومية',d:'متمّمة لمسائل الآجرومية · ٢٩ بابًا'},
   {key:'shamail',c:'الحديث',lsk:'mutoon_shamail_v1',url:'shamail.html',t:'الشمائل المحمدية',d:'صفة النبي ﷺ وأخلاقه · ٣٩٨ حديثًا في ٥٧ بابًا'},
   {key:'qudsi40',c:'الحديث',lsk:'mutoon_qudsi40_v1',url:'qudsi40.html',t:'الأربعون القدسية',d:'٤٠ حديثًا قدسيًّا'},
-  {key:'hisn',c:'الحديث',lsk:'mutoon_hisn_v1',url:'hisn.html',t:'حصن المسلم',d:'أذكار اليوم والليلة · ١٣٢ بابًا'},
+  {key:'hisn',c:'الرقائق والأذكار',lsk:'mutoon_hisn_v1',url:'hisn.html',t:'حصن المسلم',d:'أذكار اليوم والليلة · ١٣٢ بابًا'},
+  {key:'tiwal',c:'الحديث',lsk:'mutoon_tiwal_v1',url:'tiwal.html',t:'الأحاديث الطوال',d:'قصص السيرة والأنبياء من الصحيحين · ٢٥ حديثًا طويلًا'},
+  {key:'duaa',c:'الرقائق والأذكار',lsk:'mutoon_duaa_v1',url:'duaa.html',t:'جوامع الدعاء',d:'٣٨ دعاء من القرآن و٣٠ من السنة'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
 const MADHAHIB=[['حنفي',['qudouri','tuhfatullab','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
@@ -957,6 +959,15 @@ if(window.visualViewport&&/iPad|iPhone|iPod/.test(navigator.userAgent)){
 /* practice (play.js) is fetched the first time it is asked for */
 let playJs=null;
 function practice(){return window.PLAY?Promise.resolve(window.PLAY):playJs=playJs||new Promise((ok,no)=>{const s=document.createElement('script');s.src='play.js';s.onload=()=>ok(window.PLAY);s.onerror=()=>{playJs=null;s.remove();toast('ما قدرت أحمّل التدريب، تأكد من النت');no(new Error('play.js'))};document.head.append(s)})}
+
+// the welcome screen: three steps and the button; everything else waits behind one tap
+function foldGuide(){
+  const w=document.getElementById('welcome'), ol=w&&w.querySelector('ol'); if(!ol||ol.children.length<5)return;
+  const go=document.getElementById('welcomeGo'), d=document.createElement('details'), s=document.createElement('summary'), more=document.createElement('ol');
+  d.className='wmore'; s.textContent='تفاصيل أكثر'; more.start=4; more.append(...[...ol.children].slice(3)); d.append(s,more,...[...w.querySelectorAll(':scope>p.note')].filter((p,i)=>i||p.textContent.length>160));
+  go.after(d);
+}
+document.addEventListener('DOMContentLoaded',foldGuide);
 
 window.UI={practice,icon,cover,MADHAHIB,bookRow,showIntro,status,setStatus,openStatus,readText,similar,quiz,play,playQueue,openListen,mediaFor:k=>mediaFor(k||CUR),toast,fade,fadeBar,fadeLevel:()=>P.fade,reveal,isPaused,setPaused,started,sheet,closeSheet,prefs:()=>P,setPref:(k,v)=>{P[k]=v;save()},openSettings,openBooks,openSearch,report,certificate,recSave,recPatch,recShare,openRecordings,BOOKS,FIELDS};
 })();

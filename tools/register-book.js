@@ -9,11 +9,11 @@ const page = key + '.html';
 const edit = (f, fn) => { const s = fs.readFileSync(P(f), 'utf8'), t = fn(s); if (t === s) throw new Error('no change in ' + f); fs.writeFileSync(P(f), t) };
 
 // the page: a copy of an existing page of the same kind with its data file swapped
-const model = kind === 'poem' ? 'jazariyya.html' : 'qudouri.html';
+const model = kind === 'poem' ? 'jazariyya.html' : 'zad.html';
 if (!fs.existsSync(P(page))) {
   let s = fs.readFileSync(P(model), 'utf8');
   s = kind === 'poem' ? s.replace('<script src="data/jazariyya.js"></script>', `<script src="data/${key}.js"></script>`)
-    : s.replace('<script src="data/qudouri.js"></script>', `<script src="data/${key}.js"></script>`);
+    : s.replace('<script src="data/zad.js"></script>', `<script src="data/${key}.js"></script>`);
   s = s.replace(/<title>[^<]*<\/title>/, `<title>حفظ ${title}</title>`);
   fs.writeFileSync(P(page), s);
 }

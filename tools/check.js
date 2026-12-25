@@ -42,7 +42,10 @@ try{
 try{
   const strings=JSON.parse(execSync('node tools/extract-ui-strings.js',{cwd:root,maxBuffer:1<<26}).toString());
   const tr=JSON.parse(fs.readFileSync(R('tools/i18n/tr.json'),'utf8')), ex=JSON.parse(fs.readFileSync(R('tools/i18n/extra.json'),'utf8'));
-  const miss=strings.filter(o=>!tr[o.s]&&!ex[o.s]);
+  const has=s=>tr[s]||ex[s], bare=s=>s.replace(/^[\s«»،,.؟()·]+|[\s«»،(·]+$/g,'');
+  const known=s=>has(s)||has(bare(s))||!/[ء-ي]{2}/.test(bare(s))||s.split(' · ').every(p=>has(p.trim())||has(bare(p)));
+  // voice.js, play.js: lists the matcher reads, never shown; engine texts of the certificate stay Arabic
+  const miss=strings.filter(o=>!/^(voice|play)\.js/.test(o.c)&&!known(o.s));
   if(miss.length)warn.push(miss.length+' interface strings without translation, e.g. '+miss.slice(0,3).map(o=>'«'+o.s.slice(0,40)+'» ('+o.c+')').join(', '));
 }catch(e){warn.push('string check skipped: '+e.message.split('\n')[0])}
 

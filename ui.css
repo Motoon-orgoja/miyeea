@@ -553,3 +553,8 @@ a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{o
 .jcard b{font-family:var(--verse);font-size:calc(20px*var(--us))}.jcard small{color:var(--muted);font-size:calc(13px*var(--us))}
 @media (min-width:700px){.jbadges{grid-template-columns:repeat(6,1fr)}}
 :root[dir=ltr] .jcard .ic:last-child svg{transform:scaleX(-1)}
+/* the welcome screen's folded part */
+.wmore>summary{cursor:pointer;color:var(--accent);font-weight:600;padding:10px 0;min-height:44px;text-align:center;list-style:none}
+.wmore>summary::-webkit-details-marker{display:none}
+.wmore[open]>summary{color:var(--muted)}
+.wmore .note{margin-top:10px!important}

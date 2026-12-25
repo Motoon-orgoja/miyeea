@@ -1,0 +1,2 @@
+const {load,bare}=require('./lib.js');const B={};const b=n=>B[n]||(B[n]=load(n).map(h=>({n:h.idInBook,t:h.arabic,s:bare(h.arabic).join(' ')})));
+const q=process.argv.slice(3);for(const bk of process.argv[2].split(','))for(const x of q){const w=x.split('+').map(y=>bare(y).join(' '));const r=b(bk).filter(h=>w.every(y=>h.s.includes(y))).sort((a,c)=>c.s.length-a.s.length).slice(0,4);console.log(bk,x,'→',r.map(h=>h.n+'('+h.s.split(' ').length+')').join(' '))}

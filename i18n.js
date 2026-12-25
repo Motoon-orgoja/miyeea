@@ -33,7 +33,7 @@ function part(p){
   return lead+enDigits(t.replace(RE,m=>D[m]).replace(/«([^»]*)»/g,lang==='en'?'“$1”':'«$1»'))+trail;
 }
 function tr(s){
-  if(!s||!LET.test(s))return s;
+  if(!s)return s; if(!LET.test(s))return enDigits(s);
   const t=s.trim(); if(D[t]!=null)return s.replace(t,enDigits(D[t]));
   return s.split(' · ').map(part).join(' · ');
 }
