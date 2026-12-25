@@ -180,6 +180,11 @@ const BOOKS=[
   {key:'tiwal',c:'الحديث',lsk:'mutoon_tiwal_v1',url:'tiwal.html',t:'الأحاديث الطوال',d:'قصص السيرة والأنبياء من الصحيحين · ٢٥ حديثًا طويلًا'},
   {key:'duaa',c:'الرقائق والأذكار',lsk:'mutoon_duaa_v1',url:'duaa.html',t:'جوامع الدعاء',d:'٣٨ دعاء من القرآن و٣٠ من السنة'},
   {key:'adabmufrad',c:'الحديث',lsk:'mutoon_adabmufrad_v1',url:'adabmufrad.html',t:'الأدب المفرد',d:'أحاديث وآثار في الأخلاق والآداب · ١٣٢٢ رقمًا'},
+  {key:'buhturi',c:'الشعر العربي',lsk:'mutoon_buhturi_v1',url:'buhturi.html',t:'سينية البحتري',d:'الشعر العربي · ٥٦ بيتًا'},
+  {key:'ibnzaydun',c:'الشعر العربي',lsk:'mutoon_ibnzaydun_v1',url:'ibnzaydun.html',t:'نونية ابن زيدون',d:'الشعر العربي · ٥١ بيتًا'},
+  {key:'hassan',c:'الشعر العربي',lsk:'mutoon_hassan_v1',url:'hassan.html',t:'همزية حسان بن ثابت',d:'الشعر العربي · ٣٢ بيتًا'},
+  {key:'zaynabiyya',c:'الشعر العربي',lsk:'mutoon_zaynabiyya_v1',url:'zaynabiyya.html',t:'القصيدة الزينبية',d:'الشعر العربي · ٦٥ بيتًا'},
+  {key:'asha',c:'الشعر العربي',lsk:'mutoon_asha_v1',url:'asha.html',t:'معلقة الأعشى',d:'الشعر العربي · ٦٣ بيتًا'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
 const MADHAHIB=[['حنفي',['qudouri','tuhfatullab','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
