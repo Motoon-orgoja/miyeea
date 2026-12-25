@@ -2,7 +2,7 @@
 // node hj-build/fadail-build.js  → fadailquran.json
 const fs=require('fs');const {bare}=require('./lib.js'),D=__dirname+'/../raw/hj/';
 // a second argument picks another book of the Sunan: key, pages file, sunnah.com chapter
-const [KEY,PAGES,CH,BOOK]=process.argv[2]==='raqaq'?['raqaq','raqaq',20,'كتاب الرقاق']:['fadailquran','pages',23,'كتاب فضائل القرآن'];
+const [KEY,PAGES,CH,BOOK]={raqaq:['raqaq','raqaq',20,'كتاب الرقاق'],istidhan:['istidhan','istidhan',19,'كتاب الاستئذان']}[process.argv[2]]||['fadailquran','pages',23,'كتاب فضائل القرآن'];
 const P=JSON.parse(fs.readFileSync(D+'darimi/'+PAGES+'.json'));
 const N=s=>+s.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));const F=fs.existsSync(__dirname+'/fadail-fix.js')?require('./fadail-fix.js'):{};
 const clean=s=>s.replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ').replace(/⦗[^⦘]*⦘/g,' ').replace(/\[[^\]:]*:\s*[٠-٩\s،-]+\]/g,' ').replace(/\{\s*/g,'﴿').replace(/\s*\}/g,'﴾').replace(/\s+/g,' ').replace(/\s+([،.؛:؟!»])/g,'$1').replace(/([:،])\s*"\s*/g,'$1 ').replace(/\s*"\s*/g,' ').trim();
@@ -18,6 +18,7 @@ for(const p of Object.keys(P).map(Number).sort((a,b)=>a-b)){for(const par of P[p
 let all=chapters.flatMap(c=>c.hadiths);
 for(const x of all){x.matn=x.matn.replace(/^«([^«»]*)»\.?$/,'$1').trim();for(const [a,b] of F[x.n]||[]){for(const k of ['rawi','matn','takh'])if(x[k]&&x[k].includes(a)){x[k]=x[k].replace(a,b);break}}}
 for(const x of all){for(const k of ['rawi','matn'])x[k]=x[k].replace(/مُحَمَّد:/g,'مُحَمَّدٍ:').replace(/\s+([،.؛:؟!»])/g,'$1');if(!x.rawi){const m=x.matn.match(/^(.*?،)\s*((?:فَذَكَرَ )?(?:مِثْلَهُ|مِثْلَ ذَلِكَ|بِمِثْلِ|بِنَحْوِهِ).*)$/);if(m){x.rawi=m[1];x.matn=m[2]}}}
+for(const x of all){const k=(F.SPLIT||{})[x.n];if(k&&!x.rawi){const i=x.matn.indexOf(k);if(i<1)throw x.n;x.rawi=x.matn.slice(0,i).trim();x.matn=x.matn.slice(i)}}
 module.exports={chapters};
 if(require.main===module){
  let nv=0;for(const x of all)for(const w of (x.rawi+' '+x.matn).split(/\s+/))if(/[ء-ي]{3}/.test(w.replace(/[ً-ْٰ]/g,''))&&!/[ً-ْ]/.test(w)){nv++;console.log('NV',x.n,w)}

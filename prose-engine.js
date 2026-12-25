@@ -140,6 +140,8 @@ function openOld(first){
   CH.forEach(ch=>{
     if(ch.group&&ch.group!==gname){gname=ch.group;const d=document.createElement('details');d.className='cgroup';const sm=document.createElement('summary');sm.textContent=gname;d.append(sm);list.append(d);box=d}
     box.append(oldRow(ch))});
+  // a book can have hundreds of chapters: a reader with nothing memorised finds the way on above the list, not under it
+  if(first)list.before($('oldSkip')); else $('oldApply').after($('oldSkip'));
   $('oldSkip').textContent=first?'ما عندي محفوظ قديم، ببلّش من جديد':'رجوع'; $('oldMsg').textContent='';
   showScreen('old');
 }

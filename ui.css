@@ -558,3 +558,6 @@ a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{o
 .wmore>summary::-webkit-details-marker{display:none}
 .wmore[open]>summary{color:var(--muted)}
 .wmore .note{margin-top:10px!important}
+
+/* the list of chapters above it can be very long */
+#oldApply{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5}

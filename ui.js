@@ -190,6 +190,7 @@ const BOOKS=[
   {key:'muthaqqib',c:'الشعر العربي',lsk:'mutoon_muthaqqib_v1',url:'muthaqqib.html',t:'نونية المثقب العبدي',d:'الشعر العربي · ٤٢ بيتًا'},
   {key:'fadailquran',c:'الحديث',lsk:'mutoon_fadailquran_v1',url:'fadailquran.html',t:'فضائل القرآن للدارمي',d:'فضل القرآن وسوره · ١٩٨ حديثًا وأثرًا في ٣٥ بابًا'},
   {key:'raqaq',c:'الحديث',lsk:'mutoon_raqaq_v1',url:'raqaq.html',t:'الرقاق للدارمي',d:'رقائق وصفة الجنة والنار · ١٤٤ حديثًا في ١٢٢ بابًا'},
+  {key:'istidhan',c:'الحديث',lsk:'mutoon_istidhan_v1',url:'istidhan.html',t:'الاستئذان للدارمي',d:'آداب السلام والمجالس والسفر والنوم · ٧٧ حديثًا في ٦٩ بابًا'},
 ];
 // the four schools and their texts (fiqh, usul, fara'id), for the «حسب المذهب» view of the texts sheet
 const MADHAHIB=[['حنفي',['qudouri','tuhfatullab','nuridah','tuhfamuluk','kanz','usul','siraji']],['مالكي',['akhdari','ibnashir','ashmawiyya','risala','maraqi']],
